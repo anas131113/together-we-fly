@@ -1,3 +1,4 @@
+import { getLang } from '../i18n.js';
 // ============================================================
 // Team avatars ("the cast"): who says what, one at a time.
 // Texts and voices come from /avatars/avatars.json (editable without code).
@@ -17,6 +18,8 @@ const LAYOUT_CAST = {
 };
 // Characters standing on the right are mirrored so they point toward the centre.
 const LAYOUT_FLIP = { trio: ['nesrine'], credits: ['nesrine'], planning: ['nesrine'], right: ['anas'] };
+
+const titleOf = (c) => (getLang() === 'en' && c.title_en) || c.title;
 
 export function createCast({ sound }) {
   let speed = 1; // FAST test mode: > 1 = shorter lines, faster typing
@@ -70,7 +73,7 @@ export function createCast({ sound }) {
         f.style.setProperty('--img', `url("${c.full}")`);
         f.querySelector('.fig-img').src = c.full;
         f.querySelector('.fig-tag b').textContent = c.name;
-        f.querySelector('.fig-tag span').textContent = c.title;
+        f.querySelector('.fig-tag span').textContent = titleOf(c);
         // preload busts too
         new Image().src = c.bust;
       }
@@ -136,7 +139,7 @@ export function createCast({ sound }) {
     lastLine[event] = line.i;
     let speaker = line.who === 'random-weighted' ? who || 'anas' : line.who;
     if (!cfg.characters[speaker]) speaker = 'anas';
-    return { who: speaker, text: line.text, voice: line.voice, priority: line.priority || priority };
+    return { who: speaker, text: (getLang() === 'en' && line.en) || line.text, voice: (getLang() === 'en' ? line.voice_en : line.voice) || null, priority: line.priority || priority };
   }
 
   /**
@@ -194,7 +197,7 @@ export function createCast({ sound }) {
     box.style.setProperty('--c', c.color);
     box.style.setProperty('--rgb', c.rgb);
     box.querySelector('.sub-name').textContent = c.name;
-    box.querySelector('.sub-title').textContent = c.title;
+    box.querySelector('.sub-title').textContent = titleOf(c);
     if (!onStage) {
       const img = corner.querySelector('.corner-bust img');
       if (img.dataset.who !== item.who) {
@@ -309,7 +312,16 @@ export function createCast({ sound }) {
     }
   }
 
+  function relabel() {
+    if (!cfg) return;
+    document.querySelectorAll('.fig[data-id]').forEach((f) => {
+      const c = cfg.characters[f.dataset.id];
+      if (c) f.querySelector('.fig-tag span').textContent = titleOf(c);
+    });
+  }
+
   return {
+    relabel,
     setSpeed: (k) => (speed = k),
     ready,
     say,

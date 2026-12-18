@@ -703,3 +703,17 @@ body[data-step="lobby"] .subtitle { left: 48% !important; width: 50rem !importan
 .col-bar.neg { background: var(--danger) !important; }
 body[data-cast="right"] .fin-wrap { top: 41%; }
 .skill { background: transparent !important; border: 1px solid var(--line-strong) !important; box-shadow: none !important; font-size: 1.2rem; font-weight: 600; letter-spacing: 0; color: var(--txt-2); }
+/* language choice (start) + FR/EN pill in the dock */
+.lang-pick { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; background: rgba(3, 4, 11, .82); }
+.lang-pick.on { display: flex; }
+.lp-card { padding: 3.6rem 4.4rem; text-align: center; background: var(--panel); border: 1px solid var(--line); border-radius: 1.6rem; }
+.lp-title { font: 700 2.6rem var(--font-title); color: #fff; }
+.lp-title span { color: var(--txt-3); margin: 0 .6rem; }
+.lp-btns { display: flex; gap: 2rem; justify-content: center; margin: 2.8rem 0 1.8rem; }
+.lp-btns button { min-width: 22rem; padding: 2rem 3rem; border-radius: 1.2rem; border: 2px solid var(--line-strong); background: var(--panel-2); color: #fff; font: 700 2.6rem var(--font-ui); cursor: pointer; }
+.lp-btns button:hover, .lp-btns button.on { border-color: var(--accent); }
+.lp-btns button.on { background: rgba(124, 247, 255, .12); }
+.lp-hint { font-size: 1.4rem; color: var(--txt-2); }
+.lang-pill { display: inline-flex; gap: .2rem; }
+.lang-pill b { padding: .1rem .45rem; border-radius: .35rem; font-weight: 700; color: var(--txt-3); }
+.lang-pill b.on { color: #021014; background: var(--accent); }

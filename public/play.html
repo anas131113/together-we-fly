@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
-<title>ONE SHIP — Manette</title>
+<title data-i18n="title.phone">ONE SHIP — Manette</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -31,21 +31,21 @@
           <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 52 54 32 44 12 54Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 18 40 42 32 38 24 42Z" fill="currentColor" opacity=".55"/></svg>
         </div>
         <h1 class="brand-title">ONE<span>SHIP</span></h1>
-        <p class="brand-sub">Un vaisseau · Une équipe</p>
+        <p class="brand-sub" data-i18n="brand.sub"></p>
       </div>
 
       <form class="card" id="joinForm" autocomplete="off" novalidate>
-        <label class="field-label" for="nick">Ton pseudo de pilote</label>
+        <label class="field-label" for="nick" data-i18n="ph.nickLabel"></label>
         <div class="field">
-          <input id="nick" name="nick" maxlength="16" placeholder="Ex : Anas" enterkeyhint="go" autocapitalize="words" spellcheck="false">
+          <input id="nick" name="nick" maxlength="16" placeholder="Ex : Anas" data-i18n-attr="placeholder:ph.nickPh" enterkeyhint="go" autocapitalize="words" spellcheck="false">
           <span class="field-count" id="nickCount">0/16</span>
         </div>
         <div class="err" id="joinErr" role="alert"></div>
         <button class="cta" id="joinBtn" type="submit">
-          <span>Rejoindre l'équipage</span>
+          <span data-i18n="ph.joinBtn"></span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <p class="fine">Ton téléphone devient une pièce du vaisseau.</p>
+        <p class="fine" data-i18n="ph.fine"></p>
       </form>
     </section>
 
@@ -54,9 +54,9 @@
       <div class="state-icon danger">
         <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 50 50 14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
       </div>
-      <h2 class="state-title">Partie complète</h2>
-      <p class="state-text">L'équipage compte déjà 20 pilotes.<br>Regarde l'écran et encourage ton équipe !</p>
-      <button class="ghost" id="retryBtn" type="button">Réessayer</button>
+      <h2 class="state-title" data-i18n="ph.full.title"></h2>
+      <p class="state-text" data-i18n-html="ph.full.text"></p>
+      <button class="ghost" id="retryBtn" type="button" data-i18n="ph.retry"></button>
     </section>
 
     <!-- KICKED -->
@@ -64,9 +64,9 @@
       <div class="state-icon">
         <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="8" width="28" height="48" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M28 48h8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
       </div>
-      <h2 class="state-title">Session déplacée</h2>
-      <p class="state-text">Ton pilote est maintenant contrôlé depuis un autre appareil.</p>
-      <button class="ghost" id="reclaimBtn" type="button">Reprendre ici</button>
+      <h2 class="state-title" data-i18n="ph.kicked.title"></h2>
+      <p class="state-text" data-i18n="ph.kicked.text"></p>
+      <button class="ghost" id="reclaimBtn" type="button" data-i18n="ph.reclaim"></button>
     </section>
 
     <!-- GAME -->
@@ -88,21 +88,21 @@
     <!-- VOTE -->
     <section class="view" id="v-vote">
       <header class="vote-head">
-        <div class="vote-kicker">Vote d'éjection</div>
-        <h2 class="vote-title" id="voteTitle">Qui est le saboteur ?</h2>
+        <div class="vote-kicker" data-i18n="ph.vote.kicker"></div>
+        <h2 class="vote-title" id="voteTitle"></h2>
         <div class="vote-timer"><i id="voteBar"></i></div>
         <div class="vote-sub" id="voteSub"></div>
       </header>
       <div class="vote-list" id="voteList"></div>
-      <button class="vote-skip" id="voteSkip" type="button">Personne · passer</button>
+      <button class="vote-skip" id="voteSkip" type="button" data-i18n="ph.vote.skip"></button>
     </section>
 
     <!-- EJECTED -->
     <section class="view center" id="v-ejected">
       <div class="ej-anas"><img src="/avatars/anas/bust.png" alt="Anas" draggable="false"></div>
-      <div class="am-bubble static"><b>Anas · Commandant</b><span id="ejectedLine">Tu as été éjecté… Regarde l'écran pour la suite.</span></div>
-      <h2 class="state-title">Tu as été éjecté</h2>
-      <p class="state-text">Tes commandes sont désactivées.</p>
+      <div class="am-bubble static"><b data-i18n="ph.anas"></b><span id="ejectedLine"></span></div>
+      <h2 class="state-title" data-i18n="ph.ej.title"></h2>
+      <p class="state-text" data-i18n="ph.ej.text"></p>
     </section>
   </main>
 
@@ -111,10 +111,10 @@
   <div class="hitflash" id="hitflash"></div>
   <div class="glitchfx" id="glitchfx" aria-hidden="true"></div>
   <!-- Anas (team avatar) messages -->
-  <div class="anas-msg" id="anasMsg" aria-live="polite"><img alt="" draggable="false"><div class="am-bubble"><b>Anas · Commandant</b><span></span></div></div>
+  <div class="anas-msg" id="anasMsg" aria-live="polite"><img alt="" draggable="false"><div class="am-bubble"><b data-i18n="ph.anas"></b><span></span></div></div>
   <!-- Secret role panel (round 3): opened by holding the role name 2 s -->
   <div class="secret" id="secret" role="dialog" aria-modal="true"></div>
-  <div class="netbar" id="netbar"><i></i>Reconnexion…</div>
+  <div class="netbar" id="netbar"><i></i><span data-i18n="ph.net"></span></div>
 
   <script src="/socket.io/socket.io.js"></script>
   <script type="module" src="/js/play.js"></script>

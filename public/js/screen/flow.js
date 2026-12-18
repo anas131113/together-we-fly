@@ -3,6 +3,7 @@
 // lobby → title(r) → [planning (r=2)] → countdown → playing → banner → results
 //       → title(r+1) … → results(3) → final
 import { ROUNDS } from './ui.js';
+import { t } from '../i18n.js';
 
 let PLANNING_TIME = 60;
 const COUNTDOWN_TIME = 3.2; // 3, 2, 1, GO
@@ -171,17 +172,17 @@ export function createFlow({ ui, game, rig, sound, server }) {
 
   function nextLabel() {
     switch (f.step) {
-      case 'lobby': return 'Lancer la manche 1';
-      case 'title': return f.round === 2 ? 'Temps de planification' : 'Décollage (3-2-1)';
-      case 'planning': return 'Passer · Décollage';
-      case 'countdown': return 'Décollage…';
-      case 'playing': return 'En vol…';
-      case 'banner': return 'Voir les résultats';
-      case 'results': return f.round < 3 ? `Manche ${f.round + 1} · ${ROUNDS[f.round + 1].name}` : 'Vote d\'éjection';
-      case 'vote': return 'Clore le vote';
-      case 'reveal': return 'Bilan final';
-      case 'final': return 'Crédits';
-      case 'credits': return 'Fin · R pour rejouer';
+      case 'lobby': return t('next.lobby');
+      case 'title': return t(f.round === 2 ? 'next.plan' : 'next.takeoff');
+      case 'planning': return t('next.skipPlan');
+      case 'countdown': return t('next.cd');
+      case 'playing': return t('next.flying');
+      case 'banner': return t('next.results');
+      case 'results': return f.round < 3 ? t('next.round', { r: f.round + 1, name: ROUNDS[f.round + 1].name }) : t('next.vote');
+      case 'vote': return t('next.closeVote');
+      case 'reveal': return t('next.final');
+      case 'final': return t('next.credits');
+      case 'credits': return t('next.end');
       default: return '';
     }
   }
@@ -197,10 +198,10 @@ export function createFlow({ ui, game, rig, sound, server }) {
       if (n !== f.cdShown && n <= 3) {
         f.cdShown = n;
         if (n < 3) {
-          ui.countdownNumber(String(3 - n), false, `Manche ${f.round} · ${ROUNDS[f.round].name}`);
+          ui.countdownNumber(String(3 - n), false, t('hud.round', { r: f.round, name: ROUNDS[f.round].name }));
           sound.play('beep', false);
         } else {
-          ui.countdownNumber('GO !', true);
+          ui.countdownNumber(t('cd.go'), true);
           sound.play('beep', true);
           sound.play('whoosh', true);
           startPlaying();

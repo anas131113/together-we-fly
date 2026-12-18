@@ -2,22 +2,13 @@
 // ONE SHIP — phone controller
 // ============================================================
 import { ROLES, ROLE_META, ROLE_ICONS } from './roles.js';
+import { t, getLang, setLang, onLang, applyDom } from './i18n.js';
+
+applyDom();
 
 const TOKEN_KEY = 'oneship_token';
 const NICK_KEY = 'oneship_nick';
 
-const PHASE_FR = {
-  lobby: 'En attente du décollage…',
-  title: 'Briefing',
-  planning: 'Organisez-vous !',
-  countdown: 'Prêts ?',
-  playing: 'En vol',
-  roundEnd: 'Fin de manche',
-  vote: 'Vote',
-  voteResult: 'Résultat',
-  final: 'Fin de mission',
-};
-const PHASE_SHORT = { lobby: 'Lobby', title: 'Briefing', planning: 'Plan', countdown: 'Prêts', playing: 'En vol', roundEnd: 'Fin', vote: 'Vote', voteResult: 'Résultat', final: 'Fin' };
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -102,7 +93,7 @@ socket.on('you', (you) => {
   if (secretOpen) renderSecret();
   if (rolesChanged) {
     renderButtons();
-    if (you.roles.length && !['vote', 'voteResult', 'final'].includes(you.phase)) revealRoles(you.roles, !prev ? 'Ton poste' : 'Nouveau poste');
+    if (you.roles.length && !['vote', 'voteResult', 'final'].includes(you.phase)) revealRoles(you.roles, t(!prev ? 'ph.post.yours' : 'ph.post.new'));
   }
   if (you.phase === 'vote' && you.vote) {
     renderVote(you.vote);
@@ -127,8 +118,8 @@ socket.on('phase', ({ phase, round }) => {
   if (phase === 'vote' || phase === 'voteResult') closeSecret();
   if (phase !== 'vote' && phase !== 'voteResult' && state.view === 'vote') show('game');
   if (phase === 'playing' && prev !== 'playing') showGo();
-  if (phase === 'countdown' && prev !== 'countdown') showBanner('Prêts ?', round ? `Manche ${round}` : '');
-  if (phase === 'planning' && prev !== 'planning') showBanner('Organisez-vous !', 'Parlez-vous');
+  if (phase === 'countdown' && prev !== 'countdown') showBanner(t('ph.banner.ready'), round ? t('ph.banner.round', { r: round }) : '');
+  if (phase === 'planning' && prev !== 'planning') showBanner(t('ph.banner.plan'), t('ph.banner.talk'));
 });
 
 socket.on('vibrate', ({ pattern, reason }) => {
@@ -161,18 +152,18 @@ els.nick.addEventListener('input', () => {
 els.form.addEventListener('submit', (e) => {
   e.preventDefault();
   const nickname = els.nick.value.trim();
-  if (!nickname) return joinError('Choisis un pseudo.');
+  if (!nickname) return joinError(t('ph.err.nick'));
   els.joinBtn.disabled = true;
   const timeout = setTimeout(() => {
     els.joinBtn.disabled = false;
-    joinError('Pas de réponse du serveur. Réessaie.');
+    joinError(t('ph.err.noReply'));
   }, 6000);
   socket.emit('join', { nickname }, (res) => {
     clearTimeout(timeout);
     els.joinBtn.disabled = false;
     if (!res || !res.ok) {
       if (res && res.error === 'full') return show('full');
-      return joinError((res && res.message) || 'Erreur, réessaie.');
+      return joinError(t(res && res.error === 'empty' ? 'ph.err.nick' : 'ph.err.generic'));
     }
     localStorage.setItem(TOKEN_KEY, res.token);
     localStorage.setItem(NICK_KEY, nickname);
@@ -195,19 +186,18 @@ $('reclaimBtn').addEventListener('click', () => location.reload());
 // ---------- Phase ----------
 function setPhase(phase) {
   els.hudPhase.dataset.phase = phase;
-  els.hudPhase.querySelector('span').textContent = window.innerWidth < 380 && phase !== 'lobby' ? PHASE_SHORT[phase] || phase : PHASE_FR[phase] || phase;
-  if (phase === 'lobby' && window.innerWidth < 380) els.hudPhase.querySelector('span').textContent = 'En attente…';
+  els.hudPhase.querySelector('span').textContent = t((window.innerWidth < 380 ? 'ph.short.' : 'ph.phase.') + phase);
   const r = state.you && state.you.round;
   const foot = {
-    lobby: 'En attente du décollage… entraîne-toi !',
-    title: r === 3 ? 'Maintiens ton poste 2 s : rôle secret' : r ? `Manche ${r} · Regarde l'écran` : "Regarde l'écran",
-    planning: 'Parlez-vous et choisissez un chef',
-    countdown: r === 3 ? 'Maintiens ton poste 2 s : rôle secret' : 'Tiens-toi prêt',
-    playing: r === 3 ? 'Rôle secret : maintiens ton poste 2 s' : r ? `Manche ${r} · Maintiens pour agir` : 'Maintiens pour agir',
-    roundEnd: "Débrief · Regarde l'écran",
-    vote: "Vote · Regarde l'écran",
-    voteResult: "Regarde l'écran",
-    final: 'Merci pilote !',
+    lobby: t('ph.foot.lobby'),
+    title: r === 3 ? t('ph.foot.secret') : r ? t('ph.foot.watchRound', { r }) : t('ph.foot.watch'),
+    planning: t('ph.foot.planning'),
+    countdown: r === 3 ? t('ph.foot.secret') : t('ph.foot.ready'),
+    playing: r === 3 ? t('ph.foot.secretPlay') : r ? t('ph.foot.holdRound', { r }) : t('ph.foot.hold'),
+    roundEnd: t('ph.foot.debrief'),
+    vote: t('ph.foot.vote'),
+    voteResult: t('ph.foot.watch'),
+    final: t('ph.foot.final'),
   }[phase];
   els.foot.textContent = foot || '';
 }
@@ -236,15 +226,15 @@ function makeButton(role) {
   b.innerHTML = `
     <span class="ctl-grid"></span>
     <span class="ctl-core"></span>
-    <span class="ctl-pilot">Pilote · ${escapeHtml(state.you.nickname)}</span>
+    <span class="ctl-pilot">${t('ph.pilot', { name: escapeHtml(state.you.nickname) })}</span>
     <span class="ctl-body">
       <span class="ctl-icon">${ROLE_ICONS[role]}</span>
       <span class="ctl-name">${m.label}</span>
       <span class="ctl-hint">${m.hint}</span>
       ${role === 'laser' ? '<span class="laser-panel"><span class="pips"></span><span class="laser-txt">–</span></span>' : ''}
-      <span class="ctl-state">Maintenir</span>
+      <span class="ctl-state">${t('ph.hold')}</span>
     </span>
-    ${role === 'laser' ? `<span class="cool"><svg class="cool-ring" viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"/><circle class="prog" cx="50" cy="50" r="42"/></svg><span class="cool-txt">2.5</span><span class="cool-lbl">Recharge</span></span>` : ''}
+    ${role === 'laser' ? `<span class="cool"><svg class="cool-ring" viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"/><circle class="prog" cx="50" cy="50" r="42"/></svg><span class="cool-txt">2.5</span><span class="cool-lbl">${t('hud.cool')}</span></span>` : ''}
   `;
 
   b.addEventListener('pointerdown', (e) => {
@@ -272,7 +262,7 @@ function makeButton(role) {
 function setDown(b, role, down) {
   b.classList.toggle('down', down);
   const st = b.querySelector('.ctl-state');
-  if (st) st.textContent = down ? 'Actif' : 'Maintenir';
+  if (st) st.textContent = t(down ? 'ph.active' : 'ph.hold');
   socket.emit('input', { role, down });
 }
 
@@ -282,7 +272,7 @@ function releaseAll(emit = true) {
     if (b) {
       b.classList.remove('down');
       const st = b.querySelector('.ctl-state');
-      if (st) st.textContent = 'Maintenir';
+      if (st) st.textContent = t('ph.hold');
     }
     if (emit && socket.connected) socket.emit('input', { role, down: false });
   }
@@ -314,7 +304,7 @@ function renderLaser() {
     p.classList.toggle('on', i < L.ready);
     p.classList.toggle('need', i === L.required - 1 && L.required < size);
   });
-  b.querySelector('.laser-txt').innerHTML = `${L.ready}/${L.size} prêts<small>min. ${L.required}</small>`;
+  b.querySelector('.laser-txt').innerHTML = t('ph.laser', { a: L.ready, b: L.size, c: L.required });
   b.querySelector('.laser-panel').classList.toggle('armed', L.ready >= L.required && L.required > 0);
   if (L.cooldownLeft > 0) startCooldownLoop();
 }
@@ -362,7 +352,7 @@ function overlay(html, cls, ms) {
 
 function showGo() {
   overlay('', 'ov-flash', 1000);
-  overlay('GO !', 'ov-go', 1000);
+  overlay(t('cd.go'), 'ov-go', 1000);
 }
 
 function showBanner(big, small) {
@@ -403,14 +393,6 @@ fetch('/avatars/avatars.json', { cache: 'no-cache' }).then((r) => r.json()).then
   avatarCfg = j;
   new Image().src = anasBust();
 }).catch(() => {});
-const PHONE_FALLBACK = {
-  welcome: 'Bienvenue {nickname} ! Tu es {role}.',
-  win: 'Mission réussie ! Bravo pilote !',
-  crash: 'Vaisseau détruit… On fera mieux !',
-  ejected: 'Tu as été éjecté… Regarde l’écran pour la suite.',
-  saboteur: 'Tu es un SABOTEUR. Ne te fais pas attraper.',
-  loyal: 'Reste vigilant. Un traître est peut-être à côté de toi.',
-};
 const lastPhoneLine = {};
 function anasBust() {
   return (avatarCfg && avatarCfg.characters && avatarCfg.characters.anas && avatarCfg.characters.anas.bust) || '/avatars/anas/bust.png';
@@ -422,8 +404,8 @@ function phoneLine(kind, vars = {}) {
     let idx = Math.floor(Math.random() * list.length);
     if (list.length > 1 && idx === lastPhoneLine[kind]) idx = (idx + 1) % list.length;
     lastPhoneLine[kind] = idx;
-    text = list[idx].text;
-  } else text = PHONE_FALLBACK[kind] || '';
+    text = (getLang() === 'en' && list[idx].en) || list[idx].text;
+  } else text = t('ph.fb.' + kind);
   return text.replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? String(vars[k]) : ''));
 }
 let anasTimer = null;
@@ -451,10 +433,10 @@ function renderVote(v) {
   voteEnd = performance.now() + v.leftMs;
   voteDur = v.durationMs;
   els.vote.classList.remove('closed');
-  $('voteTitle').textContent = 'Qui est le saboteur ?';
+  $('voteTitle').textContent = t('ph.vote.q');
   const list = $('voteList');
   if (!v.canVote) {
-    list.innerHTML = '<div class="vote-empty">Tu ne votes pas cette fois.<br>Regarde l’écran.</div>';
+    list.innerHTML = `<div class="vote-empty">${t('ph.vote.none')}</div>`;
     $('voteSkip').hidden = true;
     $('voteSub').textContent = '';
   } else {
@@ -470,7 +452,7 @@ function renderVote(v) {
     const left = Math.max(0, voteEnd - performance.now());
     $('voteBar').style.transform = `scaleX(${left / voteDur})`;
     els.vote.classList.toggle('low', left < 8000);
-    if (v.canVote) $('voteSub').textContent = `${Math.ceil(left / 1000)} s · ${myVote ? 'vote enregistré · tu peux changer' : 'touche un nom'}`;
+    if (v.canVote) $('voteSub').textContent = t(myVote ? 'ph.vote.saved' : 'ph.vote.tap', { s: Math.ceil(left / 1000) });
     if (left > 0 && state.view === 'vote') voteRaf = requestAnimationFrame(loop);
   };
   voteRaf = requestAnimationFrame(loop);
@@ -498,8 +480,8 @@ $('voteSkip').addEventListener('click', () => castVote('skip'));
 function voteClosed() {
   cancelAnimationFrame(voteRaf);
   els.vote.classList.add('closed');
-  $('voteTitle').textContent = 'Vote terminé';
-  $('voteSub').textContent = 'Regarde l’écran…';
+  $('voteTitle').textContent = t('ph.vote.closed');
+  $('voteSub').textContent = t('ph.vote.watch');
   $('voteBar').style.transform = 'scaleX(0)';
   $('voteList').querySelectorAll('button').forEach((b) => (b.disabled = true));
   $('voteSkip').disabled = true;
@@ -565,24 +547,20 @@ function renderSecret() {
   const playing = y.phase === 'playing';
   let gl = '';
   if (sab) {
-    const label = y.glitchUsed ? 'GLITCH utilisé' : playing ? 'Activer GLITCH' : 'GLITCH · dispo en vol';
+    const label = t(y.glitchUsed ? 'ph.glitch.used' : playing ? 'ph.glitch.go' : 'ph.glitch.later');
     gl = `<button class="glitch-btn" id="glitchBtn" type="button" ${y.glitchUsed || !playing ? 'disabled' : ''}>
-        <span class="g-main">${label}</span><span class="g-sub">Gauche ⇄ droite inversés 3 s · 1 fois</span></button>`;
+        <span class="g-main">${label}</span><span class="g-sub">${t('ph.glitch.sub')}</span></button>`;
   }
   secretEl.className = 'secret on ' + (sab ? 'sab' : 'loyal');
   secretEl.innerHTML = `
     <div class="secret-card">
-      <div class="secret-anas ${sab ? 'villain' : ''}"><img src="${anasBust()}" alt="" draggable="false"><div class="am-bubble"><b>${sab ? 'Anas ?!' : 'Anas · Commandant'}</b><span>${escapeHtml(phoneLine(sab ? 'saboteur' : 'loyal', { nickname: y.nickname }))}</span></div></div>
-      <div class="secret-kicker">Rôle secret · ne montre à personne</div>
-      <div class="secret-title" data-t="${sab ? 'SABOTEUR' : 'LOYAL'}">${sab ? 'SABOTEUR' : 'LOYAL'}</div>
-      <p class="secret-text">${sab
-        ? 'Fais échouer la mission <b>sans te faire repérer</b>.'
-        : 'Tu es fidèle à l’équipage. Un saboteur se cache peut-être dans ton groupe.'}</p>
-      <ul class="secret-tips">${sab
-        ? '<li>Quand tu maintiens ton bouton, tu <b>affaiblis</b> ton groupe.</li><li>Aide de temps en temps pour ne pas être suspect.</li><li>L’écran signale les interférences, jamais ton nom.</li>'
-        : '<li>Observe qui fait baisser la puissance.</li><li>Les interférences s’affichent sur l’écran.</li><li>À la fin, vous voterez pour éjecter un suspect.</li>'}</ul>
+      <div class="secret-anas ${sab ? 'villain' : ''}"><img src="${anasBust()}" alt="" draggable="false"><div class="am-bubble"><b>${t(sab ? 'ph.anasVillain' : 'ph.anas')}</b><span>${escapeHtml(phoneLine(sab ? 'saboteur' : 'loyal', { nickname: y.nickname }))}</span></div></div>
+      <div class="secret-kicker">${t('ph.secret.kicker')}</div>
+      <div class="secret-title" data-t="${t(sab ? 'ph.secret.sab' : 'ph.secret.loyal')}">${t(sab ? 'ph.secret.sab' : 'ph.secret.loyal')}</div>
+      <p class="secret-text">${t(sab ? 'ph.secret.sabText' : 'ph.secret.loyalText')}</p>
+      <ul class="secret-tips">${t(sab ? 'ph.secret.sabTips' : 'ph.secret.loyalTips')}</ul>
       ${gl}
-      <button class="secret-close" id="secretClose" type="button">Masquer</button>
+      <button class="secret-close" id="secretClose" type="button">${t('ph.secret.hide')}</button>
     </div>`;
   $('secretClose').addEventListener('click', closeSecret);
   const gb = $('glitchBtn');
@@ -593,7 +571,7 @@ function renderSecret() {
         closeSecret();
       } else {
         gb.disabled = false;
-        if (res && res.error === 'used') gb.querySelector('.g-main').textContent = 'GLITCH utilisé';
+        if (res && res.error === 'used') gb.querySelector('.g-main').textContent = t('ph.glitch.used');
       }
     });
   });
@@ -655,3 +633,16 @@ if (!localStorage.getItem(TOKEN_KEY)) {
   updateCount();
   show('join');
 }
+
+// ---------- Language: follows the big screen (server broadcasts it) ----------
+socket.on('lang', (l) => setLang(l));
+onLang(() => {
+  const y = state.you;
+  if (!y) return;
+  setPhase(y.phase);
+  renderPost();
+  if (y.roles && y.roles.length && $('buttons').children.length) renderButtons();
+  if (secretOpen) renderSecret();
+  if (state.view === 'vote' && y.phase === 'vote' && y.vote) renderVote(y.vote);
+  if (y.ejected) $('ejectedLine').textContent = phoneLine('ejected', { nickname: y.nickname });
+});

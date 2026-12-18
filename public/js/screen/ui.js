@@ -1,42 +1,11 @@
 // DOM side of the big screen: HUD, lobby, title cards, countdown, results, final chart.
 import { ROLES, ROLE_META, ROLE_ICONS } from '../roles.js';
 import { RULES } from './game.js';
+import { t } from '../i18n.js';
 
-export const ROUNDS = {
-  1: {
-    name: 'Le Chaos',
-    rule: 'Interdit de parler !',
-    questions: [
-      'Pourquoi c\'était le chaos ?',
-      'Qu\'est-ce qui vous a manqué pour vous coordonner ?',
-      'Qui a quand même essayé de communiquer ? Comment ?',
-    ],
-  },
-  2: {
-    name: 'Le Plan',
-    rule: 'Vous avez le droit de parler',
-    questions: [
-      'Qui a pris le lead ? Comment c\'est arrivé ?',
-      'Qu\'est-ce qui a changé par rapport à la manche 1 ?',
-      'Votre plan a-t-il tenu face aux imprévus ?',
-    ],
-  },
-  3: {
-    name: 'Le Sabotage',
-    rule: 'Des saboteurs ont infiltré l\'équipage…',
-    questions: [
-      'Comment vous êtes-vous sentis quand la confiance a disparu ?',
-      'Sur quoi vous êtes-vous basés pour soupçonner quelqu\'un ?',
-      'Comment rester une équipe efficace malgré le doute ?',
-    ],
-  },
-};
-export const FINAL_QUESTIONS = [
-  'Quelle manche a été la plus efficace ? Pourquoi ?',
-  'Quelles soft skills avez-vous utilisées sans vous en rendre compte ?',
-  'Que retenez-vous pour vos prochains travaux d\'équipe ?',
-];
-const SKILLS = ['Communication', 'Coordination', 'Leadership', 'Planification', 'Adaptabilité', 'Confiance', 'Gestion des conflits', 'Esprit d\'équipe'];
+// Round names/rules/questions live in i18n.js (FR + EN). ROUNDS[r] always reads the current language.
+export const ROUNDS = new Proxy({}, { get: (_, r) => t('rounds')[r] });
+export const finalQuestions = () => t('finalQ');
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -83,7 +52,7 @@ export function createUI({ sound }) {
     $('timerDigits').textContent = fmtTime(left);
     $('timerProg').style.strokeDashoffset = String(553 * (1 - left / RULES.ROUND_TIME));
     $('timer').classList.toggle('low', left <= 10 && st.mode === 'round' && !st.ended);
-    $('hudRound').textContent = roundNo ? `Manche ${roundNo} · ${ROUNDS[roundNo].name}` : 'Entraînement';
+    $('hudRound').textContent = roundNo ? t('hud.round', { r: roundNo, name: ROUNDS[roundNo].name }) : t('hud.training');
 
     // hull
     const hullEl = $('hudHull');
@@ -103,7 +72,7 @@ export function createUI({ sound }) {
     $('hudShield').style.width = `${sh.energy * 100}%`;
     $('hudShield').parentElement.classList.toggle('on', sh.on);
     const ss = $('shieldState');
-    ss.textContent = sh.on ? 'Actif' : sh.depleted ? 'Recharge' : sh.energy < 0.99 ? 'Recharge' : 'Prêt';
+    ss.textContent = sh.on ? t('sh.on') : sh.energy < 0.99 || sh.depleted ? t('sh.recharge') : t('sh.ready');
     ss.className = 'state' + (sh.on ? ' on' : sh.depleted ? ' low' : '');
     $('hudCrew').textContent = connected;
 
@@ -117,12 +86,12 @@ export function createUI({ sound }) {
       card.classList.toggle('active', p > 0.05);
       card.classList.toggle('empty', !!s && s.size === 0 && connected > 0);
       let foot = `<span>${Math.round(p * 100)} %</span>`;
-      if (r === 'shield') foot = `<span>${Math.round(p * 100)} %</span><span>${p >= 0.5 ? '<b>ACTIF</b>' : 'min. 50 %'}</span>`;
+      if (r === 'shield') foot = `<span>${Math.round(p * 100)} %</span><span>${p >= 0.5 ? `<b>${t('hud.active')}</b>` : 'min. 50 %'}</span>`;
       if (r === 'laser' && tick) {
         const L = tick.laser;
         const cool = L.cooldownLeft > 0;
         card.classList.toggle('cool', cool);
-        foot = cool ? `<span>Recharge</span><b>${(L.cooldownLeft / 1000).toFixed(1)} s</b>` : `<span><b>${L.ready}</b> / ${L.required} prêts</span><span>${L.ready >= L.required && L.required ? '<b>FEU</b>' : ''}</span>`;
+        foot = cool ? `<span>${t('hud.cool')}</span><b>${(L.cooldownLeft / 1000).toFixed(1)} s</b>` : `<span>${t('hud.laserReady', { a: `<b>${L.ready}</b>`, b: L.required })}</span><span>${L.ready >= L.required && L.required ? `<b>${t('hud.fire')}</b>` : ''}</span>`;
         const mark = $('hrm-laser');
         if (mark && L.size) mark.style.left = `${(L.required / L.size) * 100}%`;
       }
@@ -189,7 +158,10 @@ export function createUI({ sound }) {
 
   let lastCount = -1;
   const lastNames = {};
+  let lastRoster = null;
+  const last = {}; // last arguments of each screen, to re-render on language change
   function renderRoster(roster) {
+    lastRoster = roster;
     const act = roster.players.filter((p) => p.connected && !p.ejected);
     const n = act.length;
     if (n !== lastCount) {
@@ -207,7 +179,7 @@ export function createUI({ sound }) {
       if (lastNames[r] !== key) {
         const shown = names.slice(0, 5).map((nm) => `<span class="nm">${esc(nm)}</span>`).join('');
         const more = names.length > 5 ? `<span class="nm more">+${names.length - 5}</span>` : '';
-        $('rcn-' + r).innerHTML = shown + more || '<span class="nm wait">En attente d\'un pilote…</span>';
+        $('rcn-' + r).innerHTML = shown + more || `<span class="nm wait">${t('lobby.waitPilot')}</span>`;
         if (lastNames[r] !== undefined) {
           const c = $('rc-' + r);
           c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
@@ -216,10 +188,8 @@ export function createUI({ sound }) {
       }
       if (names.length === 0 && n > 0) uncovered.push(ROLE_META[r].label);
     }
-    $('uncovered').innerHTML = uncovered.length ? `<i class="ico alert"></i> Rôle non couvert : ${uncovered.join(', ')}` : '';
-    $('lobbyTicker').textContent = n === 0 ? 'Le vaisseau attend son équipage…'
-      : n < 3 ? 'Encore quelques pilotes…'
-      : n >= 20 ? 'Équipage complet !' : 'Équipage prêt au décollage';
+    $('uncovered').innerHTML = uncovered.length ? `<i class="ico alert"></i> ${t('lobby.uncovered', { roles: uncovered.join(', ') })}` : '';
+    $('lobbyTicker').textContent = t(n === 0 ? 'lobby.wait' : n < 3 ? 'lobby.few' : n >= 20 ? 'lobby.full' : 'lobby.ready');
   }
 
   function flyIn(nickname, role) {
@@ -227,7 +197,7 @@ export function createUI({ sound }) {
     el.className = 'flyin';
     const rgb = ROLE_RGB[role] || '124, 247, 255';
     el.style.setProperty('--rgb', rgb);
-    el.innerHTML = `${esc(nickname)}<small>${role ? ROLE_META[role].label : 'à bord'}</small>`;
+    el.innerHTML = `${esc(nickname)}<small>${role ? ROLE_META[role].label : t('aboard')}</small>`;
     // fly toward the matching role card
     const target = role && $('rc-' + role);
     if (target) {
@@ -252,10 +222,11 @@ export function createUI({ sound }) {
 
   // ---------------- Title card ----------------
   function showTitle(r) {
+    last.title = r;
     const info = ROUNDS[r];
     const sec = $('s-title');
     sec.className = 'scr r' + r;
-    $('titleKicker').textContent = `Manche ${r} / 3`;
+    $('titleKicker').textContent = t('title.kicker', { r });
     $('titleMain').innerHTML = [...info.name].map((ch, i) => `<span class="ch" style="animation-delay:${0.15 + i * 0.05}s">${ch === ' ' ? '&nbsp;' : esc(ch)}</span>`).join('');
     // restart the rule badge animation
     const rule = $('titleRule');
@@ -287,10 +258,11 @@ export function createUI({ sound }) {
 
   // ---------------- Banner ----------------
   function showBanner(success) {
+    last.banner = success;
     $('banner').className = 'banner' + (success ? '' : ' fail');
     $('banner').innerHTML = success
-      ? '<h3>Mission accomplie</h3><p>Le vaisseau a survécu · Bonus +50</p>'
-      : '<h3>Vaisseau détruit</h3><p>La coque n\'a pas tenu</p>';
+      ? `<h3>${t('banner.winH')}</h3><p>${t('banner.winP')}</p>`
+      : `<h3>${t('banner.loseH')}</h3><p>${t('banner.loseP')}</p>`;
     setStep('banner');
   }
 
@@ -309,14 +281,15 @@ export function createUI({ sound }) {
     countTimers.push(requestAnimationFrame(step));
   }
   function showResults(r, s) {
+    last.results = [r, s];
     countTimers.forEach(cancelAnimationFrame);
     countTimers = [];
     const info = ROUNDS[r];
-    $('resKicker').textContent = `Manche ${r} / 3 · Résultats`;
+    $('resKicker').textContent = t('res.kicker', { r });
     $('resTitle').textContent = info.name;
     const out = $('resOutcome');
     out.className = 'res-outcome ' + (s.survived ? 'ok' : 'ko');
-    out.textContent = s.survived ? 'Survie · bonus +50' : `Crash à ${fmtTime(s.time)}`;
+    out.textContent = s.survived ? t('res.survived') : t('res.crash', { t: fmtTime(s.time) });
     const sec = $('s-results');
     sec.classList.remove('show');
     void sec.offsetWidth;
@@ -401,13 +374,13 @@ export function createUI({ sound }) {
     const sabs = $('revSabs');
     ej.innerHTML = ''; vd.innerHTML = ''; sabs.innerHTML = '';
     tally.classList.remove('hide');
-    $('revKicker').textContent = 'Dépouillement';
+    $('revKicker').textContent = t('rev.counting');
     const rows = res.tally.filter((t) => t.votes > 0).slice(0, 6);
     const max = Math.max(1, ...rows.map((r) => r.votes), res.skip);
     const topId = res.ejected ? res.ejected.id : null;
     let html = rows.map((r, i) => `<div class="trow ${r.id === topId ? 'top' : ''}" style="animation-delay:${i * 0.12}s"><span class="tn">${esc(r.nickname)}</span><span class="tb"><i data-w="${(r.votes / max) * 100}"></i></span><span class="tv">${r.votes}</span></div>`).join('');
-    if (res.skip) html += `<div class="trow skip" style="animation-delay:${rows.length * 0.12}s"><span class="tn">Personne</span><span class="tb"><i data-w="${(res.skip / max) * 100}"></i></span><span class="tv">${res.skip}</span></div>`;
-    if (!html) html = '<div class="trow skip"><span class="tn"></span><span class="tv" style="grid-column: 2 / 4; text-align:center">Aucun vote</span></div>';
+    if (res.skip) html += `<div class="trow skip" style="animation-delay:${rows.length * 0.12}s"><span class="tn">${t('rev.nobody')}</span><span class="tb"><i data-w="${(res.skip / max) * 100}"></i></span><span class="tv">${res.skip}</span></div>`;
+    if (!html) html = '<div class="trow skip"><span class="tn"></span><span class="tv" style="grid-column: 2 / 4; text-align:center">' + t('rev.novotes') + '</span></div>';
     tally.innerHTML = html;
     setStep('reveal');
     sound.play('suspense', 3.6);
@@ -418,14 +391,14 @@ export function createUI({ sound }) {
       tally.classList.add('hide');
       tally.style.opacity = '';
       if (res.ejected) {
-        $('revKicker').textContent = 'Éjecté du vaisseau';
-        ej.innerHTML = `<div class="ej-name">${esc(res.ejected.nickname)}</div><div class="ej-sub">quitte le vaisseau</div>`;
+        $('revKicker').textContent = t('rev.ejected');
+        ej.innerHTML = `<div class="ej-name">${esc(res.ejected.nickname)}</div><div class="ej-sub">${t('rev.leaves')}</div>`;
         sound.play('whoosh', false);
         sound.play('bigExplosion');
       } else {
-        const why = { tie: 'Égalité des votes', skip: 'L\'équipage a choisi de passer', novotes: 'Aucun vote', gone: 'Le suspect a quitté la partie' }[res.reason] || '';
+        const why = ['tie', 'skip', 'novotes', 'gone'].includes(res.reason) ? t('rev.why.' + res.reason) : '';
         $('revKicker').textContent = why;
-        ej.innerHTML = '<div class="ej-none">Personne n\'est éjecté</div>';
+        ej.innerHTML = `<div class="ej-none">${t('rev.noneEjected')}</div>`;
         sound.play('whoosh', true);
       }
     });
@@ -434,10 +407,10 @@ export function createUI({ sound }) {
     if (res.ejected) {
       at(verdictAt, () => {
         if (res.ejected.wasSaboteur) {
-          vd.innerHTML = '<div class="vd sab"><small>Rôle</small><b>Saboteur</b><span>Bien joué, saboteur démasqué !</span></div>';
+          vd.innerHTML = `<div class="vd sab"><small>${t('rev.role')}</small><b>${t('rev.saboteur')}</b><span>${t('rev.sabOk')}</span></div>`;
           sound.play('success');
         } else {
-          vd.innerHTML = '<div class="vd loyal"><small>Rôle</small><b>Loyal</b><span>Un membre innocent a été éjecté…</span></div>';
+          vd.innerHTML = `<div class="vd loyal"><small>${t('rev.role')}</small><b>${t('rev.loyal')}</b><span>${t('rev.loyalKo')}</span></div>`;
           sound.play('fail');
         }
       });
@@ -445,9 +418,9 @@ export function createUI({ sound }) {
     at(verdictAt + 2400, () => {
       const others = res.saboteurs.filter((p) => !res.ejected || p.id !== res.ejected.id);
       if (!res.saboteurs.length) {
-        sabs.innerHTML = '<div class="vd none" style="display:inline-flex;flex-direction:column;gap:.6rem;padding:1.6rem 3rem;border-radius:1.4rem"><b>Il n\'y avait aucun saboteur !</b></div><span class="lesson">Le doute a suffi à diviser l\'équipage.</span>';
+        sabs.innerHTML = '<div class="vd none" style="display:inline-flex;flex-direction:column;gap:.6rem;padding:1.6rem 3rem;border-radius:1.4rem"><b>' + t('rev.noSab') + '</b></div><span class="lesson">' + t('rev.lesson') + '</span>';
       } else if (others.length) {
-        const label = res.ejected && res.ejected.wasSaboteur ? 'Mais il restait un autre saboteur :' : others.length > 1 ? 'Les saboteurs étaient :' : 'Le saboteur était :';
+        const label = t(res.ejected && res.ejected.wasSaboteur ? 'rev.another' : others.length > 1 ? 'rev.sabsWere' : 'rev.sabWas');
         sabs.innerHTML = `${label}<br>${others.map((p) => `<span class="sname">${esc(p.nickname)}</span>`).join('')}`;
       }
       sound.play('sting');
@@ -460,17 +433,18 @@ export function createUI({ sound }) {
     const n = res.saboteurs.length;
     if (res.ejected && res.ejected.wasSaboteur) {
       const left = n - 1;
-      return { cls: 'ok', html: `<span class="fv-ico"><i class="ico check"></i></span><span>Saboteur démasqué : <b>${esc(res.ejected.nickname)}</b>${left ? ` · encore ${left} caché` : ''}</span>` };
+      return { cls: 'ok', html: `<span class="fv-ico"><i class="ico check"></i></span><span>${t('sum.caught', { name: esc(res.ejected.nickname) })}${left ? t('sum.stillHidden', { n: left }) : ''}</span>` };
     }
     if (res.ejected) {
-      return { cls: 'ko', html: `<span class="fv-ico"><i class="ico cross"></i></span><span><b>${esc(res.ejected.nickname)}</b> éjecté par erreur · ${n ? `${n} saboteur${n > 1 ? 's' : ''} non démasqué${n > 1 ? 's' : ''}` : 'il n\'y avait aucun saboteur'}</span>` };
+      return { cls: 'ko', html: `<span class="fv-ico"><i class="ico cross"></i></span><span>${t('sum.wrong', { name: esc(res.ejected.nickname), n })}</span>` };
     }
-    if (!n) return { cls: 'ok', html: '<span class="fv-ico"><i class="ico check"></i></span><span>Personne n\'a été éjecté · et il n\'y avait <b>aucun saboteur</b></span>' };
-    return { cls: 'ko', html: `<span class="fv-ico"><i class="ico cross"></i></span><span>Personne n\'a été éjecté · ${n > 1 ? 'les saboteurs s\'en sortent' : 'le saboteur s\'en sort'}</span>` };
+    if (!n) return { cls: 'ok', html: `<span class="fv-ico"><i class="ico check"></i></span><span>${t('sum.noneNoSab')}</span>` };
+    return { cls: 'ko', html: `<span class="fv-ico"><i class="ico cross"></i></span><span>${t('sum.noneEscaped', { n })}</span>` };
   }
 
   // ---------------- Final ----------------
   function showFinal(results, voteResult) {
+    last.final = [results, voteResult];
     const fv = voteSummary(voteResult);
     $('finVote').className = 'fin-vote glass ' + fv.cls;
     $('finVote').innerHTML = fv.html;
@@ -491,12 +465,12 @@ export function createUI({ sound }) {
       return `
         <div class="col ${s ? '' : 'empty'}" style="--c1:${COLORS[i][0]};--c2:${COLORS[i][1]}">
           <div class="col-plot" style="--z:${zero}%">${bar}<div style="position:absolute;left:0;right:0;bottom:${zero}%;height:1px;background:var(--line-strong)"></div></div>
-          <div class="col-name">Manche ${r}<b>${ROUNDS[r].name}</b></div>
-          <div class="col-stats">${s ? `<span><i class="ico star"></i>${s.stars}</span><span><i class="ico rock"></i>${s.destroyed}</span><span><i class="ico hit"></i>${s.hits}</span><span><i class="ico clock"></i>${fmtTime(s.time)}</span>` : '<span>non jouée</span>'}</div>
+          <div class="col-name">${t('fin.round', { r })}<b>${ROUNDS[r].name}</b></div>
+          <div class="col-stats">${s ? `<span><i class="ico star"></i>${s.stars}</span><span><i class="ico rock"></i>${s.destroyed}</span><span><i class="ico hit"></i>${s.hits}</span><span><i class="ico clock"></i>${fmtTime(s.time)}</span>` : `<span>${t('fin.notPlayed')}</span>`}</div>
         </div>`;
     }).join('');
-    $('finQuestions').innerHTML = FINAL_QUESTIONS.map((q) => `<li>${esc(q)}</li>`).join('');
-    $('skills').innerHTML = SKILLS.map((s, i) => `<span class="skill" style="animation-delay:${1.6 + i * 0.12}s">${esc(s)}</span>`).join('');
+    $('finQuestions').innerHTML = finalQuestions().map((q) => `<li>${esc(q)}</li>`).join('');
+    $('skills').innerHTML = t('skills').map((s, i) => `<span class="skill" style="animation-delay:${1.6 + i * 0.12}s">${esc(s)}</span>`).join('');
     const sec = $('s-final');
     sec.classList.remove('show');
     void sec.offsetWidth;
@@ -511,6 +485,29 @@ export function createUI({ sound }) {
     [...list.children].forEach((li, k) => li.classList.toggle('reading', k === i));
   }
 
+  /** Language changed: refresh every text that JS wrote (static ones are done by applyDom). */
+  function relabel() {
+    for (const r of ROLES) {
+      const hn = document.querySelector(`#hr-${r} .role-name`);
+      if (hn) hn.textContent = ROLE_META[r].short;
+      const cn = document.querySelector(`#rc-${r} .rcard-name`);
+      if (cn) cn.textContent = ROLE_META[r].label;
+    }
+    for (const k in lastNames) delete lastNames[k];
+    if (lastRoster) renderRoster(lastRoster);
+    const step = document.body.dataset.step;
+    if (step === 'title' && last.title) showTitle(last.title);
+    if (step === 'banner' && last.banner !== undefined) showBanner(last.banner);
+    if (step === 'results' && last.results) {
+      const [r, s] = last.results;
+      $('resKicker').textContent = t('res.kicker', { r });
+      $('resTitle').textContent = ROUNDS[r].name;
+      $('resOutcome').textContent = s.survived ? t('res.survived') : t('res.crash', { t: fmtTime(s.time) });
+      $('resQuestions').innerHTML = ROUNDS[r].questions.map((q) => `<li>${esc(q)}</li>`).join('');
+    }
+    if (step === 'final' && last.final) showFinal(...last.final);
+  }
+
   function flash() {
     const f = $('flash');
     f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
@@ -520,6 +517,6 @@ export function createUI({ sound }) {
     setStep, updateHud, resetHud, bumpScore, laserFiredHud, interference, popup, alert,
     renderRoster, flyIn, setJoin, showTitle, showPlanning, updatePlanning,
     countdownNumber, showBanner, showResults, showFinal, flash,
-    showVote, updateVoteState, updateVoteTimer, showReveal, clearReveal, readingQuestion,
+    showVote, updateVoteState, updateVoteTimer, showReveal, clearReveal, readingQuestion, relabel,
   };
 }

@@ -1,12 +1,13 @@
 // Shared role metadata + inline SVG icons (used by /play and /screen).
+import { t } from './i18n.js';
 export const ROLES = ['left', 'right', 'engine', 'shield', 'laser'];
 
 export const ROLE_META = {
-  left:   { label: 'Propulseur gauche', short: 'GAUCHE',   color: 'var(--left)',   rgb: 'var(--left-rgb)',   hint: 'Tourne le vaisseau à gauche' },
-  right:  { label: 'Propulseur droit',  short: 'DROITE',   color: 'var(--right)',  rgb: 'var(--right-rgb)',  hint: 'Tourne le vaisseau à droite' },
-  engine: { label: 'Moteur',            short: 'MOTEUR',   color: 'var(--engine)', rgb: 'var(--engine-rgb)', hint: 'Fait avancer le vaisseau' },
-  shield: { label: 'Bouclier',          short: 'BOUCLIER', color: 'var(--shield)', rgb: 'var(--shield-rgb)', hint: 'Active le bouclier (50 % du groupe)' },
-  laser:  { label: 'Laser',             short: 'LASER',    color: 'var(--laser)',  rgb: 'var(--laser-rgb)',  hint: 'Tir quand 60 % du groupe appuie' },
+  left: { color: 'var(--left)', rgb: 'var(--left-rgb)', get label() { return t('role.left.label'); }, get short() { return t('role.left.short'); }, get hint() { return t('role.left.hint'); } },
+  right: { color: 'var(--right)', rgb: 'var(--right-rgb)', get label() { return t('role.right.label'); }, get short() { return t('role.right.short'); }, get hint() { return t('role.right.hint'); } },
+  engine: { color: 'var(--engine)', rgb: 'var(--engine-rgb)', get label() { return t('role.engine.label'); }, get short() { return t('role.engine.short'); }, get hint() { return t('role.engine.hint'); } },
+  shield: { color: 'var(--shield)', rgb: 'var(--shield-rgb)', get label() { return t('role.shield.label'); }, get short() { return t('role.shield.short'); }, get hint() { return t('role.shield.hint'); } },
+  laser: { color: 'var(--laser)', rgb: 'var(--laser-rgb)', get label() { return t('role.laser.label'); }, get short() { return t('role.laser.short'); }, get hint() { return t('role.laser.hint'); } },
 };
 
 const svg = (inner) =>

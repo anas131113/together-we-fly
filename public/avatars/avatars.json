@@ -6,12 +6,14 @@
     "voice (optional): an mp3 file name in public/avatars/<who>/voice/ (e.g. \"welcome_1.mp3\"), or a full path starting with /. Missing file = text only.",
     "priority: 3 = crash / win / vote (always played), 2 = key moments (queued), 1 = reactions (dropped if someone is talking).",
     "A random line is picked each time, never the same line twice in a row.",
-    "Optional \"weights\" on an event: who says that reaction most often (e.g. {\"nesrine\": 0.6, \"anas\": 0.4}). Without it, reactionWeights is used."
+    "Optional \"weights\" on an event: who says that reaction most often (e.g. {\"nesrine\": 0.6, \"anas\": 0.4}). Without it, reactionWeights is used.",
+    "English: every line has \"en\" next to \"text\" (FR); characters have \"title_en\". Optional \"voice_en\" for an English mp3."
   ],
   "characters": {
     "anas": {
       "name": "Anas",
       "title": "Commandant",
+      "title_en": "Commander",
       "color": "#7cf7ff",
       "rgb": "124, 247, 255",
       "full": "/avatars/anas/full.png",
@@ -20,6 +22,7 @@
     "dhia": {
       "name": "Dhia",
       "title": "Ingénieur de bord",
+      "title_en": "Flight engineer",
       "color": "#ffab2e",
       "rgb": "255, 171, 46",
       "full": "/avatars/dhia/full.png",
@@ -28,6 +31,7 @@
     "nesrine": {
       "name": "Nesrine",
       "title": "Officier de communication",
+      "title_en": "Communications officer",
       "color": "#c49bff",
       "rgb": "196, 155, 255",
       "full": "/avatars/nesrine/full.png",
@@ -46,19 +50,23 @@
       "lines": [
         {
           "who": "anas",
-          "text": "Bienvenue à bord ! Je suis Anas, votre commandant. Scannez le QR code et rejoignez l'équipage !"
+          "text": "Bienvenue à bord ! Je suis Anas, votre commandant. Scannez le QR code et rejoignez l'équipage !",
+          "en": "Welcome aboard! I'm Anas, your commander. Scan the QR code and join the crew!"
         },
         {
           "who": "anas",
-          "text": "Un seul vaisseau, une seule équipe. Sortez vos téléphones et scannez le QR code !"
+          "text": "Un seul vaisseau, une seule équipe. Sortez vos téléphones et scannez le QR code !",
+          "en": "One ship, one crew. Phones out — scan that QR code!"
         },
         {
           "who": "anas",
-          "text": "Le vaisseau attend son équipage. Scannez, choisissez un pseudo, et à vos postes !"
+          "text": "Le vaisseau attend son équipage. Scannez, choisissez un pseudo, et à vos postes !",
+          "en": "The ship is waiting for its crew. Scan, pick a name, and to your stations!"
         },
         {
           "who": "anas",
-          "text": "Ici le commandant Anas. Jusqu'à 20 pilotes peuvent embarquer. Qui monte à bord ?"
+          "text": "Ici le commandant Anas. Jusqu'à 20 pilotes peuvent embarquer. Qui monte à bord ?",
+          "en": "Commander Anas here. Up to 20 pilots can come aboard. Who's in?"
         }
       ]
     },
@@ -67,15 +75,18 @@
       "lines": [
         {
           "who": "dhia",
-          "text": "Moteurs chauds, boucliers prêts. Il ne manque plus que vous !"
+          "text": "Moteurs chauds, boucliers prêts. Il ne manque plus que vous !",
+          "en": "Engines warm, shields ready. All we need is you!"
         },
         {
           "who": "nesrine",
-          "text": "Canal ouvert ! Rejoignez-nous avec le QR code."
+          "text": "Canal ouvert ! Rejoignez-nous avec le QR code.",
+          "en": "Channel open! Join us with the QR code."
         },
         {
           "who": "dhia",
-          "text": "Astuce : maintenez votre bouton pour essayer le vaisseau dès maintenant."
+          "text": "Astuce : maintenez votre bouton pour essayer le vaisseau dès maintenant.",
+          "en": "Tip: hold your button to try out the ship right now."
         }
       ]
     },
@@ -88,23 +99,28 @@
       "lines": [
         {
           "who": "nesrine",
-          "text": "Bienvenue {nickname} !"
+          "text": "Bienvenue {nickname} !",
+          "en": "Welcome, {nickname}!"
         },
         {
           "who": "nesrine",
-          "text": "{nickname} rejoint l'équipage. Poste : {role} !"
+          "text": "{nickname} rejoint l'équipage. Poste : {role} !",
+          "en": "{nickname} joins the crew. Station: {role}!"
         },
         {
           "who": "nesrine",
-          "text": "Salut {nickname}, ton poste t'attend : {role}."
+          "text": "Salut {nickname}, ton poste t'attend : {role}.",
+          "en": "Hey {nickname}, your station is waiting: {role}."
         },
         {
           "who": "anas",
-          "text": "{nickname} est à bord. Bienvenue, pilote !"
+          "text": "{nickname} est à bord. Bienvenue, pilote !",
+          "en": "{nickname} is on board. Welcome, pilot!"
         },
         {
           "who": "anas",
-          "text": "Encore un pilote : bienvenue {nickname} !"
+          "text": "Encore un pilote : bienvenue {nickname} !",
+          "en": "One more pilot — welcome, {nickname}!"
         }
       ]
     },
@@ -113,15 +129,18 @@
       "lines": [
         {
           "who": "anas",
-          "text": "Manche 1. Interdit de parler. Voyons si vous savez travailler sans communiquer…"
+          "text": "Manche 1. Interdit de parler. Voyons si vous savez travailler sans communiquer…",
+          "en": "Round 1. No talking. Let's see if you can work together without a word…"
         },
         {
           "who": "anas",
-          "text": "Première mission : silence total. Pas un mot. Bonne chance…"
+          "text": "Première mission : silence total. Pas un mot. Bonne chance…",
+          "en": "First mission: total silence. Not a word. Good luck…"
         },
         {
           "who": "anas",
-          "text": "Manche 1, Le Chaos. Personne ne parle. Chacun pour soi… ou pas ?"
+          "text": "Manche 1, Le Chaos. Personne ne parle. Chacun pour soi… ou pas ?",
+          "en": "Round 1, Chaos. Nobody speaks. Every pilot for themselves… or not?"
         }
       ]
     },
@@ -130,15 +149,18 @@
       "lines": [
         {
           "who": "anas",
-          "text": "Manche 2, Le Plan. Cette fois, vous avez le droit de parler."
+          "text": "Manche 2, Le Plan. Cette fois, vous avez le droit de parler.",
+          "en": "Round 2, The Plan. This time, you're allowed to talk."
         },
         {
           "who": "anas",
-          "text": "Nouvelle règle : vous pouvez communiquer. Montrez-moi la différence !"
+          "text": "Nouvelle règle : vous pouvez communiquer. Montrez-moi la différence !",
+          "en": "New rule: you can communicate. Show me the difference!"
         },
         {
           "who": "anas",
-          "text": "Manche 2. Fini le silence. Organisez-vous comme une vraie équipe."
+          "text": "Manche 2. Fini le silence. Organisez-vous comme une vraie équipe.",
+          "en": "Round 2. Silence is over. Get organised like a real team."
         }
       ]
     },
@@ -147,15 +169,18 @@
       "lines": [
         {
           "who": "anas",
-          "text": "60 secondes pour vous organiser. Choisissez un chef. Maintenant !"
+          "text": "60 secondes pour vous organiser. Choisissez un chef. Maintenant !",
+          "en": "60 seconds to get organised. Pick a captain. Now!"
         },
         {
           "who": "anas",
-          "text": "Le chrono tourne : 60 secondes pour faire un plan. Qui prend le lead ?"
+          "text": "Le chrono tourne : 60 secondes pour faire un plan. Qui prend le lead ?",
+          "en": "The clock is ticking: 60 seconds to make a plan. Who takes the lead?"
         },
         {
           "who": "anas",
-          "text": "Une minute de préparation. Parlez-vous, décidez, répartissez les rôles !"
+          "text": "Une minute de préparation. Parlez-vous, décidez, répartissez les rôles !",
+          "en": "One minute to prepare. Talk, decide, split the jobs!"
         }
       ]
     },
@@ -169,27 +194,33 @@
       "lines": [
         {
           "who": "nesrine",
-          "text": "Un seul chef, des ordres clairs !"
+          "text": "Un seul chef, des ordres clairs !",
+          "en": "One captain, clear orders!"
         },
         {
           "who": "nesrine",
-          "text": "Mettez-vous d'accord sur des mots simples : gauche, droite, feu !"
+          "text": "Mettez-vous d'accord sur des mots simples : gauche, droite, feu !",
+          "en": "Agree on simple words: left, right, fire!"
         },
         {
           "who": "nesrine",
-          "text": "Les artilleurs : décidez qui donne le signal pour tirer."
+          "text": "Les artilleurs : décidez qui donne le signal pour tirer.",
+          "en": "Gunners: decide who calls the shot."
         },
         {
           "who": "nesrine",
-          "text": "Bouclier : écoutez quand on annonce un astéroïde !"
+          "text": "Bouclier : écoutez quand on annonce un astéroïde !",
+          "en": "Shield: listen out when someone calls an asteroid!"
         },
         {
           "who": "dhia",
-          "text": "Moteur : ne foncez pas sans savoir où on va."
+          "text": "Moteur : ne foncez pas sans savoir où on va.",
+          "en": "Engine: don't floor it before you know where we're going."
         },
         {
           "who": "anas",
-          "text": "Un bon plan, c'est un plan que tout le monde a compris."
+          "text": "Un bon plan, c'est un plan que tout le monde a compris.",
+          "en": "A good plan is a plan everyone understood."
         }
       ]
     },
@@ -198,15 +229,18 @@
       "lines": [
         {
           "who": "anas",
-          "text": "Attention… des traîtres se cachent parmi vous."
+          "text": "Attention… des traîtres se cachent parmi vous.",
+          "en": "Careful… there are traitors among you."
         },
         {
           "who": "anas",
-          "text": "Manche 3. Quelqu'un dans cette salle veut voir le vaisseau exploser…"
+          "text": "Manche 3. Quelqu'un dans cette salle veut voir le vaisseau exploser…",
+          "en": "Round 3. Someone in this room wants to see the ship blow up…"
         },
         {
           "who": "anas",
-          "text": "Dernière mission. Faites confiance… mais pas trop. Des saboteurs sont à bord."
+          "text": "Dernière mission. Faites confiance… mais pas trop. Des saboteurs sont à bord.",
+          "en": "Final mission. Trust each other… but not too much. Saboteurs are on board."
         }
       ]
     },
@@ -215,15 +249,18 @@
       "lines": [
         {
           "who": "anas",
-          "text": "3… 2… 1… Décollage !"
+          "text": "3… 2… 1… Décollage !",
+          "en": "3… 2… 1… Lift-off!"
         },
         {
           "who": "anas",
-          "text": "Tout le monde à son poste. 3… 2… 1… C'est parti !"
+          "text": "Tout le monde à son poste. 3… 2… 1… C'est parti !",
+          "en": "Everyone to your stations. 3… 2… 1… Let's go!"
         },
         {
           "who": "anas",
-          "text": "Accrochez-vous ! 3… 2… 1… Décollage !"
+          "text": "Accrochez-vous ! 3… 2… 1… Décollage !",
+          "en": "Hold on tight! 3… 2… 1… Lift-off!"
         }
       ]
     },
@@ -237,27 +274,33 @@
       "lines": [
         {
           "who": "dhia",
-          "text": "Aïe ! Le Bouclier, vous dormez ?!"
+          "text": "Aïe ! Le Bouclier, vous dormez ?!",
+          "en": "Ouch! Shield, are you asleep?!"
         },
         {
           "who": "dhia",
-          "text": "Choc sur la coque ! Attention aux astéroïdes !"
+          "text": "Choc sur la coque ! Attention aux astéroïdes !",
+          "en": "Hull impact! Watch out for asteroids!"
         },
         {
           "who": "dhia",
-          "text": "Ouch ! Ça, ça va laisser une marque."
+          "text": "Ouch ! Ça, ça va laisser une marque.",
+          "en": "Ouch! That's going to leave a mark."
         },
         {
           "who": "anas",
-          "text": "On est touchés ! Bouclier, réveillez-vous !"
+          "text": "On est touchés ! Bouclier, réveillez-vous !",
+          "en": "We're hit! Shield, wake up!"
         },
         {
           "who": "anas",
-          "text": "Encore un choc ! Parlez-vous, vite !"
+          "text": "Encore un choc ! Parlez-vous, vite !",
+          "en": "Another hit! Talk to each other, quick!"
         },
         {
           "who": "nesrine",
-          "text": "Prévenez le Bouclier quand un astéroïde arrive !"
+          "text": "Prévenez le Bouclier quand un astéroïde arrive !",
+          "en": "Warn the Shield when an asteroid is coming!"
         }
       ]
     },
@@ -266,15 +309,18 @@
       "lines": [
         {
           "who": "dhia",
-          "text": "Encore un choc et on explose !"
+          "text": "Encore un choc et on explose !",
+          "en": "One more hit and we're done for!"
         },
         {
           "who": "dhia",
-          "text": "Coque critique ! Plus aucune erreur !"
+          "text": "Coque critique ! Plus aucune erreur !",
+          "en": "Hull critical! No more mistakes!"
         },
         {
           "who": "anas",
-          "text": "Il ne reste qu'un point de coque. Tout le monde, concentration !"
+          "text": "Il ne reste qu'un point de coque. Tout le monde, concentration !",
+          "en": "One hull point left. Everyone, focus!"
         }
       ]
     },
@@ -287,19 +333,23 @@
       "lines": [
         {
           "who": "dhia",
-          "text": "{role}, vous êtes là ?!"
+          "text": "{role}, vous êtes là ?!",
+          "en": "{role}, are you there?!"
         },
         {
           "who": "dhia",
-          "text": "Je ne reçois rien du {role}… réveillez-vous !"
+          "text": "Je ne reçois rien du {role}… réveillez-vous !",
+          "en": "I'm getting nothing from {role}… wake up!"
         },
         {
           "who": "anas",
-          "text": "{role}, on a besoin de vous !"
+          "text": "{role}, on a besoin de vous !",
+          "en": "{role}, we need you!"
         },
         {
           "who": "anas",
-          "text": "Le {role} ne répond plus. Quelqu'un les prévient ?"
+          "text": "Le {role} ne répond plus. Quelqu'un les prévient ?",
+          "en": "{role} has gone quiet. Can someone give them a shout?"
         }
       ]
     },
@@ -313,23 +363,28 @@
       "lines": [
         {
           "who": "dhia",
-          "text": "Joli tir, les artilleurs !"
+          "text": "Joli tir, les artilleurs !",
+          "en": "Nice shot, gunners!"
         },
         {
           "who": "dhia",
-          "text": "Astéroïde pulvérisé !"
+          "text": "Astéroïde pulvérisé !",
+          "en": "Asteroid vaporised!"
         },
         {
           "who": "anas",
-          "text": "Boum ! Bien visé !"
+          "text": "Boum ! Bien visé !",
+          "en": "Boom! Right on target!"
         },
         {
           "who": "anas",
-          "text": "Ça, c'est de la coordination !"
+          "text": "Ça, c'est de la coordination !",
+          "en": "Now that's coordination!"
         },
         {
           "who": "nesrine",
-          "text": "Tir parfait, l'équipe Laser !"
+          "text": "Tir parfait, l'équipe Laser !",
+          "en": "Perfect shot, Laser team!"
         }
       ]
     },
@@ -342,15 +397,18 @@
       "lines": [
         {
           "who": "anas",
-          "text": "Une étoile de plus !"
+          "text": "Une étoile de plus !",
+          "en": "Another star!"
         },
         {
           "who": "anas",
-          "text": "Bien joué, plus 10 !"
+          "text": "Bien joué, plus 10 !",
+          "en": "Nice one, plus 10!"
         },
         {
           "who": "nesrine",
-          "text": "Étoile récupérée !"
+          "text": "Étoile récupérée !",
+          "en": "Star collected!"
         }
       ]
     },
@@ -363,15 +421,18 @@
       "lines": [
         {
           "who": "nesrine",
-          "text": "Continuez comme ça, c'est parfait !"
+          "text": "Continuez comme ça, c'est parfait !",
+          "en": "Keep it up, that's perfect!"
         },
         {
           "who": "nesrine",
-          "text": "Trois étoiles d'affilée ! Vous êtes synchronisés !"
+          "text": "Trois étoiles d'affilée ! Vous êtes synchronisés !",
+          "en": "Three stars in a row! You're in sync!"
         },
         {
           "who": "anas",
-          "text": "Quelle série ! C'est ça, une équipe !"
+          "text": "Quelle série ! C'est ça, une équipe !",
+          "en": "What a streak! That's teamwork!"
         }
       ]
     },
@@ -385,15 +446,18 @@
       "lines": [
         {
           "who": "dhia",
-          "text": "Bouclier au top ! Rien ne passe !"
+          "text": "Bouclier au top ! Rien ne passe !",
+          "en": "Shield on point! Nothing gets through!"
         },
         {
           "who": "nesrine",
-          "text": "Bien bloqué, le Bouclier !"
+          "text": "Bien bloqué, le Bouclier !",
+          "en": "Nice block, Shield!"
         },
         {
           "who": "anas",
-          "text": "Joli réflexe, le Bouclier !"
+          "text": "Joli réflexe, le Bouclier !",
+          "en": "Great reflexes, Shield!"
         }
       ]
     },
@@ -406,15 +470,18 @@
       "lines": [
         {
           "who": "dhia",
-          "text": "Alerte ! Les commandes sont piratées !"
+          "text": "Alerte ! Les commandes sont piratées !",
+          "en": "Alert! The controls have been hacked!"
         },
         {
           "who": "dhia",
-          "text": "Gauche et droite sont inversés ! Quelqu'un nous sabote !"
+          "text": "Gauche et droite sont inversés ! Quelqu'un nous sabote !",
+          "en": "Left and right are swapped! Someone is sabotaging us!"
         },
         {
           "who": "anas",
-          "text": "Sabotage ! Les commandes ne répondent plus normalement !"
+          "text": "Sabotage ! Les commandes ne répondent plus normalement !",
+          "en": "Sabotage! The controls aren't responding properly!"
         }
       ]
     },
@@ -428,19 +495,23 @@
       "lines": [
         {
           "who": "nesrine",
-          "text": "Je capte une interférence dans le {role}…"
+          "text": "Je capte une interférence dans le {role}…",
+          "en": "I'm picking up interference on {role}…"
         },
         {
           "who": "nesrine",
-          "text": "Signal brouillé côté {role}. Quelqu'un ne joue pas le jeu…"
+          "text": "Signal brouillé côté {role}. Quelqu'un ne joue pas le jeu…",
+          "en": "Scrambled signal on {role}. Someone isn't playing fair…"
         },
         {
           "who": "anas",
-          "text": "Interférence au {role}… Ouvrez l'œil."
+          "text": "Interférence au {role}… Ouvrez l'œil.",
+          "en": "Interference on {role}… Keep your eyes open."
         },
         {
           "who": "dhia",
-          "text": "Le {role} perd de la puissance. C'est louche…"
+          "text": "Le {role} perd de la puissance. C'est louche…",
+          "en": "{role} is losing power. That's suspicious…"
         }
       ]
     },
@@ -449,15 +520,18 @@
       "lines": [
         {
           "who": "anas",
-          "text": "Mission réussie ! Ça, c'est une équipe !"
+          "text": "Mission réussie ! Ça, c'est une équipe !",
+          "en": "Mission accomplished! Now that's a team!"
         },
         {
           "who": "anas",
-          "text": "Vous avez survécu ! Bravo l'équipage !"
+          "text": "Vous avez survécu ! Bravo l'équipage !",
+          "en": "You survived! Well done, crew!"
         },
         {
           "who": "anas",
-          "text": "90 secondes et le vaisseau tient toujours. Impressionnant !"
+          "text": "90 secondes et le vaisseau tient toujours. Impressionnant !",
+          "en": "90 seconds and the ship is still in one piece. Impressive!"
         }
       ]
     },
@@ -466,15 +540,18 @@
       "lines": [
         {
           "who": "anas",
-          "text": "Vaisseau détruit… Qu'est-ce qui n'a pas marché ?"
+          "text": "Vaisseau détruit… Qu'est-ce qui n'a pas marché ?",
+          "en": "Ship destroyed… What went wrong?"
         },
         {
           "who": "anas",
-          "text": "Boum. Le vaisseau n'a pas tenu. On en parle ?"
+          "text": "Boum. Le vaisseau n'a pas tenu. On en parle ?",
+          "en": "Boom. The ship didn't make it. Shall we talk about it?"
         },
         {
           "who": "anas",
-          "text": "Crash ! Il nous a manqué quelque chose… mais quoi ?"
+          "text": "Crash ! Il nous a manqué quelque chose… mais quoi ?",
+          "en": "Crash! We were missing something… but what?"
         }
       ]
     },
@@ -483,15 +560,18 @@
       "lines": [
         {
           "who": "anas",
-          "text": "Vous voyez ce que la communication change ? +{diff} points !"
+          "text": "Vous voyez ce que la communication change ? +{diff} points !",
+          "en": "See what communication changes? +{diff} points!"
         },
         {
           "who": "anas",
-          "text": "{diff} points de plus que la manche d'avant. Vous progressez !"
+          "text": "{diff} points de plus que la manche d'avant. Vous progressez !",
+          "en": "{diff} more points than last round. You're getting better!"
         },
         {
           "who": "anas",
-          "text": "Meilleur score que la dernière fois. Ce n'est pas un hasard !"
+          "text": "Meilleur score que la dernière fois. Ce n'est pas un hasard !",
+          "en": "A better score than last time. That's no accident!"
         }
       ]
     },
@@ -500,11 +580,13 @@
       "lines": [
         {
           "who": "anas",
-          "text": "Moins bien que la manche d'avant… Qu'est-ce qui a changé ?"
+          "text": "Moins bien que la manche d'avant… Qu'est-ce qui a changé ?",
+          "en": "Not as good as last round… What changed?"
         },
         {
           "who": "anas",
-          "text": "{diff} points de moins. Le doute coûte cher, hein ?"
+          "text": "{diff} points de moins. Le doute coûte cher, hein ?",
+          "en": "{diff} points down. Doubt is expensive, isn't it?"
         }
       ]
     },
@@ -513,15 +595,18 @@
       "lines": [
         {
           "who": "anas",
-          "text": "Débrief de la manche {round}. {question}"
+          "text": "Débrief de la manche {round}. {question}",
+          "en": "Round {round} debrief. {question}"
         },
         {
           "who": "anas",
-          "text": "Score : {score}. Première question : {question}"
+          "text": "Score : {score}. Première question : {question}",
+          "en": "Score: {score}. First question: {question}"
         },
         {
           "who": "anas",
-          "text": "Faisons le point. {question}"
+          "text": "Faisons le point. {question}",
+          "en": "Let's take stock. {question}"
         }
       ]
     },
@@ -530,15 +615,18 @@
       "lines": [
         {
           "who": "anas",
-          "text": "Question suivante : {question}"
+          "text": "Question suivante : {question}",
+          "en": "Next question: {question}"
         },
         {
           "who": "anas",
-          "text": "Et maintenant : {question}"
+          "text": "Et maintenant : {question}",
+          "en": "And now: {question}"
         },
         {
           "who": "anas",
-          "text": "{question}"
+          "text": "{question}",
+          "en": "{question}"
         }
       ]
     },
@@ -547,15 +635,18 @@
       "lines": [
         {
           "who": "anas",
-          "text": "Qui est le traître ? Votez maintenant !"
+          "text": "Qui est le traître ? Votez maintenant !",
+          "en": "Who's the traitor? Vote now!"
         },
         {
           "who": "anas",
-          "text": "Débattez, accusez, défendez-vous… puis votez sur vos téléphones !"
+          "text": "Débattez, accusez, défendez-vous… puis votez sur vos téléphones !",
+          "en": "Debate, accuse, defend yourselves… then vote on your phones!"
         },
         {
           "who": "anas",
-          "text": "30 secondes pour démasquer le saboteur. À vous de jouer !"
+          "text": "30 secondes pour démasquer le saboteur. À vous de jouer !",
+          "en": "30 seconds to unmask the saboteur. Over to you!"
         }
       ]
     },
@@ -564,15 +655,18 @@
       "lines": [
         {
           "who": "anas",
-          "text": "Bien joué ! Le traître est démasqué."
+          "text": "Bien joué ! Le traître est démasqué.",
+          "en": "Well done! The traitor is unmasked."
         },
         {
           "who": "anas",
-          "text": "{nickname} était bien un saboteur. Bravo, détectives !"
+          "text": "{nickname} était bien un saboteur. Bravo, détectives !",
+          "en": "{nickname} really was a saboteur. Great detective work!"
         },
         {
           "who": "anas",
-          "text": "Démasqué ! {nickname} ne sabotera plus rien."
+          "text": "Démasqué ! {nickname} ne sabotera plus rien.",
+          "en": "Busted! {nickname} won't be sabotaging anything else."
         }
       ]
     },
@@ -581,15 +675,18 @@
       "lines": [
         {
           "who": "anas",
-          "text": "Oups… vous venez d'éjecter un innocent."
+          "text": "Oups… vous venez d'éjecter un innocent.",
+          "en": "Oops… you just ejected an innocent."
         },
         {
           "who": "anas",
-          "text": "{nickname} n'était pas un saboteur… Le vrai rigole encore."
+          "text": "{nickname} n'était pas un saboteur… Le vrai rigole encore.",
+          "en": "{nickname} wasn't a saboteur… The real one is still laughing."
         },
         {
           "who": "anas",
-          "text": "Mauvaise pioche ! {nickname} était de votre côté."
+          "text": "Mauvaise pioche ! {nickname} était de votre côté.",
+          "en": "Wrong call! {nickname} was on your side."
         }
       ]
     },
@@ -598,11 +695,13 @@
       "lines": [
         {
           "who": "anas",
-          "text": "Personne n'est éjecté. Le doute a gagné…"
+          "text": "Personne n'est éjecté. Le doute a gagné…",
+          "en": "Nobody is ejected. Doubt wins…"
         },
         {
           "who": "anas",
-          "text": "Pas de décision. Parfois, ne pas choisir, c'est déjà choisir."
+          "text": "Pas de décision. Parfois, ne pas choisir, c'est déjà choisir.",
+          "en": "No decision. Sometimes not choosing is a choice too."
         }
       ]
     },
@@ -611,11 +710,13 @@
       "lines": [
         {
           "who": "anas",
-          "text": "Surprise : il n'y avait aucun saboteur ! Le doute a suffi à vous diviser."
+          "text": "Surprise : il n'y avait aucun saboteur ! Le doute a suffi à vous diviser.",
+          "en": "Surprise: there was no saboteur! Doubt alone was enough to split you up."
         },
         {
           "who": "anas",
-          "text": "Aucun traître à bord… La méfiance était votre seul ennemi."
+          "text": "Aucun traître à bord… La méfiance était votre seul ennemi.",
+          "en": "No traitor on board… Suspicion was your only enemy."
         }
       ]
     },
@@ -624,11 +725,13 @@
       "lines": [
         {
           "who": "anas",
-          "text": "Voici votre bilan. {question}"
+          "text": "Voici votre bilan. {question}",
+          "en": "Here's your report. {question}"
         },
         {
           "who": "anas",
-          "text": "Trois manches, trois façons de travailler. {question}"
+          "text": "Trois manches, trois façons de travailler. {question}",
+          "en": "Three rounds, three ways of working. {question}"
         }
       ]
     },
@@ -637,7 +740,8 @@
       "lines": [
         {
           "who": "anas",
-          "text": "Merci d'avoir joué ! Un jeu créé par Anas, Dhia et Nesrine."
+          "text": "Merci d'avoir joué ! Un jeu créé par Anas, Dhia et Nesrine.",
+          "en": "Thanks for playing! A game made by Anas, Dhia and Nesrine."
         }
       ]
     },
@@ -646,11 +750,13 @@
       "lines": [
         {
           "who": "dhia",
-          "text": "Moteurs coupés. Merci l'équipage !"
+          "text": "Moteurs coupés. Merci l'équipage !",
+          "en": "Engines off. Thanks, crew!"
         },
         {
           "who": "dhia",
-          "text": "Le vaisseau est rentré au port. À la prochaine !"
+          "text": "Le vaisseau est rentré au port. À la prochaine !",
+          "en": "The ship is back in port. See you next time!"
         }
       ]
     },
@@ -659,11 +765,13 @@
       "lines": [
         {
           "who": "nesrine",
-          "text": "Fin de transmission. Vous avez été géniaux !"
+          "text": "Fin de transmission. Vous avez été géniaux !",
+          "en": "End of transmission. You were amazing!"
         },
         {
           "who": "nesrine",
-          "text": "Communiquer, c'est la clé. Merci à tous !"
+          "text": "Communiquer, c'est la clé. Merci à tous !",
+          "en": "Communication is the key. Thanks, everyone!"
         }
       ]
     }
@@ -671,41 +779,50 @@
   "phone": {
     "welcome": [
       {
-        "text": "Bienvenue {nickname} ! Tu es {role}."
+        "text": "Bienvenue {nickname} ! Tu es {role}.",
+        "en": "Welcome {nickname}! You're on {role}."
       },
       {
-        "text": "Salut {nickname} ! Ton poste : {role}. Maintiens ton bouton !"
+        "text": "Salut {nickname} ! Ton poste : {role}. Maintiens ton bouton !",
+        "en": "Hi {nickname}! Your station: {role}. Hold your button!"
       }
     ],
     "win": [
       {
-        "text": "Mission réussie ! Bravo pilote !"
+        "text": "Mission réussie ! Bravo pilote !",
+        "en": "Mission accomplished! Great flying!"
       },
       {
-        "text": "On a survécu ! Beau travail d'équipe."
+        "text": "On a survécu ! Beau travail d'équipe.",
+        "en": "We survived! Great teamwork."
       }
     ],
     "crash": [
       {
-        "text": "Vaisseau détruit… On fera mieux !"
+        "text": "Vaisseau détruit… On fera mieux !",
+        "en": "Ship destroyed… We'll do better!"
       },
       {
-        "text": "Crash ! Regarde l'écran pour le débrief."
+        "text": "Crash ! Regarde l'écran pour le débrief.",
+        "en": "Crash! Watch the screen for the debrief."
       }
     ],
     "ejected": [
       {
-        "text": "Tu as été éjecté… Regarde l'écran pour la suite."
+        "text": "Tu as été éjecté… Regarde l'écran pour la suite.",
+        "en": "You were ejected… Watch the screen for what happens next."
       }
     ],
     "saboteur": [
       {
-        "text": "Tu es un SABOTEUR. Ne te fais pas attraper."
+        "text": "Tu es un SABOTEUR. Ne te fais pas attraper.",
+        "en": "You are a SABOTEUR. Don't get caught."
       }
     ],
     "loyal": [
       {
-        "text": "Reste vigilant. Un traître est peut-être à côté de toi."
+        "text": "Reste vigilant. Un traître est peut-être à côté de toi.",
+        "en": "Stay sharp. A traitor might be right next to you."
       }
     ]
   }

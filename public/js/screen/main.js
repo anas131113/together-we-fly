@@ -13,8 +13,9 @@ import { createUI } from './ui.js';
 import { createFlow } from './flow.js';
 import { createCast } from './cast.js';
 import { createDirector } from './director.js';
+import { t, getLang, setLang, onLang, applyDom } from '../i18n.js';
 import { damp } from './util.js';
-import { ROLES } from '../roles.js';
+import { ROLES, ROLE_META } from '../roles.js';
 
 const params = new URLSearchParams(location.search);
 const HOST_KEY = params.get('key') || '';
@@ -64,6 +65,23 @@ const cast = createCast({ sound });
 const director = createDirector({ cast, flow, game, ui });
 cast.setLayout('trio');
 
+// ---------- Language (FR / EN) ----------
+applyDom();
+function langPill() {
+  document.querySelectorAll('.lang-pill b').forEach((b) => b.classList.toggle('on', b.dataset.l === getLang()));
+}
+langPill();
+onLang(() => { cast.cut(); ui.relabel(); cast.relabel(); updateDock(); langPill(); });
+/** Host picks a language: apply here and tell the server (it broadcasts to every phone). */
+function chooseLang(l) {
+  setLang(l);
+  langPill();
+  if (isHost) socket.emit('host:lang', getLang());
+  $('langPick').classList.remove('on');
+}
+document.querySelectorAll('#langPick button').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); chooseLang(b.dataset.l); }));
+socket.on('lang', (l) => { if (!isHost) setLang(l); });
+
 game.reset('showcase');
 rig.setMode('orbit');
 rig.snap(0, 0);
@@ -83,6 +101,12 @@ socket.on('hello', (h) => {
   document.body.classList.toggle('not-host', !isHost);
   // First connection of the host screen: start from a clean lobby.
   // (A later reconnect after a network blip must NOT reset the game.)
+  if (isHost) socket.emit('host:lang', getLang()); // the host screen's remembered choice wins
+  if (helloCount === 0 && isHost) {
+    // very first screen: language choice (the current one is highlighted)
+    document.querySelectorAll('#langPick button').forEach((b) => b.classList.toggle('on', b.dataset.l === getLang()));
+    $('langPick').classList.add('on');
+  }
   if (helloCount++ === 0 && isHost) flow.toLobby();
   updateDock();
 });
@@ -119,7 +143,7 @@ socket.on('player:joined', ({ id, nickname }) => {
 });
 socket.on('alert', (a) => {
   if (flow.step !== 'playing') return;
-  ui.alert(a.text, a.kind || '');
+  ui.alert(a.type === 'interference' ? t('alert.interf', { role: ROLE_META[a.role] ? ROLE_META[a.role].label : a.role }) : a.text || '', a.kind || '');
   if (a.role) { ui.interference(a.role); director.onInterference(a.role); }
   sound.play('glitch');
 });
@@ -128,7 +152,7 @@ socket.on('glitch', ({ ms }) => {
   if (simNow > glitchUntil) sound.play('glitch');
   glitchUntil = Math.max(glitchUntil, simNow + ms);
   rig.shake(0.5);
-  ui.alert('Système de navigation brouillé !', '');
+  ui.alert(t('alert.glitch'), '');
   director.onGlitch();
 });
 fetch('/api/join').then((r) => r.json()).then((j) => ui.setJoin(j.url, j.qr));
@@ -161,7 +185,7 @@ game.on('hit', (e) => {
   popupAt(e.x, e.z, '−15', 'minus');
   socket.emit('game:event', { type: 'hit' });
 });
-game.on('block', (e) => { sound.play('block'); rig.shake(0.25); popupAt(e.x, e.z, 'BLOQUÉ', 'block'); });
+game.on('block', (e) => { sound.play('block'); rig.shake(0.25); popupAt(e.x, e.z, t('pop.blocked'), 'block'); });
 game.on('crash', () => {
   sound.play('bigExplosion');
   rig.shake(1);
@@ -178,9 +202,10 @@ function act(name) {
   if (!isHost && name !== 'full' && name !== 'mute') return;
   switch (name) {
     case 'next': flow.next(); break;
+    case 'lang': chooseLang(getLang() === 'fr' ? 'en' : 'fr'); break;
     case 'mute': {
       const m = sound.toggleMute();
-      toast(m ? 'Son coupé' : 'Son activé');
+      toast(t(m ? 'toast.soundOff' : 'toast.soundOn'));
       break;
     }
     case 'full':
@@ -191,16 +216,16 @@ function act(name) {
       if (performance.now() < resetArmedUntil) {
         resetArmedUntil = 0;
         flow.toLobby();
-        toast('Partie réinitialisée');
+        toast(t('toast.reset'));
       } else {
         resetArmedUntil = performance.now() + 2500;
-        toast('Appuyez encore sur R pour tout réinitialiser');
+        toast(t('toast.resetConfirm'));
       }
       break;
     case 'vote':
       if (flow.step === 'results' && flow.round === 3) flow.startVote();
       else if (flow.step === 'vote') server.voteEnd();
-      else toast('Le vote se lance après la manche 3');
+      else toast(t('toast.voteAfter'));
       break;
   }
   updateDock();
@@ -208,7 +233,7 @@ function act(name) {
 
 window.addEventListener('keydown', (e) => {
   if (e.repeat) return;
-  const map = { Space: 'next', KeyM: 'mute', KeyF: 'full', KeyR: 'reset', KeyV: 'vote' };
+  const map = { Space: 'next', KeyM: 'mute', KeyF: 'full', KeyR: 'reset', KeyV: 'vote', KeyL: 'lang' };
   if (map[e.code]) {
     e.preventDefault();
     act(map[e.code]);
@@ -219,7 +244,7 @@ window.addEventListener('keydown', (e) => {
   if (e.code === 'KeyD') document.body.classList.toggle('show-debug');
   if (e.code === 'KeyI') rig.intro(3.4);
   if (DEV && e.code === 'KeyG') { glitchUntil = simNow + 3000; sound.play('glitch'); }
-  if (DEV && e.code === 'KeyL') game.fireLaser();
+  if (DEV && e.code === 'KeyK') game.fireLaser();
   keys.add(e.code);
 });
 const keys = new Set();
@@ -236,7 +261,7 @@ document.querySelectorAll('.dock button').forEach((b) => b.addEventListener('cli
 
 function updateDock() {
   $('dockNext').textContent = flow.nextLabel();
-  $('dockMute').textContent = sound.muted ? 'Son coupé' : 'Son';
+  $('dockMute').textContent = t(sound.muted ? 'dock.soundOff' : 'dock.sound');
   document.querySelector('[data-act="mute"]').classList.toggle('muted', sound.muted);
   document.querySelector('[data-act="next"]').disabled = ['countdown', 'playing', 'credits'].includes(flow.step);
   document.querySelector('[data-act="reset"]').classList.toggle('armed', performance.now() < resetArmedUntil);

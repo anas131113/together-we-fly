@@ -1,7 +1,8 @@
 // ============================================================
 // Director: decides which avatar line plays for each game moment.
 // ============================================================
-import { ROUNDS, FINAL_QUESTIONS } from './ui.js';
+import { ROUNDS, finalQuestions } from './ui.js';
+import { t } from '../i18n.js';
 import { ROLE_META, ROLES } from '../roles.js';
 
 const IDLE_SECONDS = 5;
@@ -103,7 +104,7 @@ export function createDirector({ cast, flow, game, ui }) {
       case 'final':
         cast.cut();
         cast.setLayout('right');
-        readQuestions('finQuestions', FINAL_QUESTIONS, 'final', {});
+        readQuestions('finQuestions', finalQuestions(), 'final', {});
         break;
       case 'credits':
         cast.cut();
@@ -129,7 +130,7 @@ export function createDirector({ cast, flow, game, ui }) {
   function onJoin(nickname, role) {
     if (!['lobby', 'title', 'planning'].includes(flow.step)) return;
     if (clock - lastJoin < JOIN_GAP) return;
-    if (cast.say('join', { nickname, role: role ? roleName(role) : 'à bord' })) lastJoin = clock;
+    if (cast.say('join', { nickname, role: role ? roleName(role) : t('aboard') })) lastJoin = clock;
   }
 
   // ---------- game events (in flight) ----------

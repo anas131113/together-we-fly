@@ -19,6 +19,7 @@ const HOST_KEY = process.env.HOST_KEY || 'dev';
 const PUBLIC_URL = (process.env.PUBLIC_URL || '').replace(/\/+$/, '');
 // FAST=1 → short test mode (rounds 15 s, planning 10 s, vote 10 s, faster avatar typing). Never use it live.
 const FAST = process.env.FAST === '1';
+let LANG = 'fr'; // current app language, chosen on the big screen ('fr' | 'en')
 
 const MAX_PLAYERS = 20;
 const NICK_MAX = 16;
@@ -551,6 +552,7 @@ function setPhase(phase) {
 
 // ---------- Sockets ----------
 io.on('connection', (socket) => {
+  socket.emit('lang', LANG);
   const auth = socket.handshake.auth || {};
   const kind = auth.kind;
 
@@ -579,6 +581,11 @@ io.on('connection', (socket) => {
         console.error('host cmd error', e);
       }
     };
+    socket.on('host:lang', hostOnly((l) => {
+      LANG = l === 'en' ? 'en' : 'fr';
+      io.emit('lang', LANG);
+    }));
+
 
     socket.on('host:startRound', hostOnly((msg = {}) => {
       const round = Math.max(1, Math.min(3, Number(msg.round) || game.round + 1));
@@ -674,9 +681,9 @@ io.on('connection', (socket) => {
       return reply({ ok: true, token: p.token });
     }
     const nick = cleanNickname(msg.nickname);
-    if (!nick) return reply({ ok: false, error: 'empty', message: 'Choisis un pseudo.' });
+    if (!nick) return reply({ ok: false, error: 'empty' });
     if (players.size >= MAX_PLAYERS) {
-      return reply({ ok: false, error: 'full', message: 'Partie complète' });
+      return reply({ ok: false, error: 'full' });
     }
     const p = {
       id: crypto.randomUUID().slice(0, 8),
@@ -813,7 +820,7 @@ setInterval(() => {
       game.sabHoldTicks[role] = stats[role].sabs > 0 ? game.sabHoldTicks[role] + 1 : 0;
       if (game.sabHoldTicks[role] >= TICK_HZ / 2 && now - game.lastInterference[role] >= INTERFERENCE_COOLDOWN_MS) {
         game.lastInterference[role] = now;
-        io.to('screens').emit('alert', { text: `Interférence détectée — ${ROLE_LABELS[role]}`, kind: 'warn', role });
+        io.to('screens').emit('alert', { type: 'interference', kind: 'warn', role });
       }
     }
   }
