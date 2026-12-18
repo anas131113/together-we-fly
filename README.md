@@ -30,7 +30,7 @@ npm start            # http://localhost:3000
 ## Deploy (Render)
 
 `render.yaml` is a Blueprint: free Node web service `together-we-fly`.
-Create it from <https://dashboard.render.com/blueprints>, enter a strong `HOST_KEY` when asked.
+Create it from <https://dashboard.render.com/blueprints>. Render generates `HOST_KEY`: read it in the service Environment tab.
 The free plan sleeps after 15 min without traffic: open the screen 5 min before presenting.
 
 ## Presenter guide
