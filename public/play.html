@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#03040b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>ONE SHIP — Manette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/play.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="nebula"></div>
+    <div class="stars s1"></div>
+    <div class="stars s2"></div>
+    <div class="scan"></div>
+  </div>
+
+  <main id="app">
+    <!-- JOIN -->
+    <section class="view" id="v-join">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 52 54 32 44 12 54Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 18 40 42 32 38 24 42Z" fill="currentColor" opacity=".55"/></svg>
+        </div>
+        <h1 class="brand-title">ONE<span>SHIP</span></h1>
+        <p class="brand-sub">Un vaisseau · Une équipe</p>
+      </div>
+
+      <form class="card" id="joinForm" autocomplete="off" novalidate>
+        <label class="field-label" for="nick">Ton pseudo de pilote</label>
+        <div class="field">
+          <input id="nick" name="nick" maxlength="16" placeholder="Ex : Anas" enterkeyhint="go" autocapitalize="words" spellcheck="false">
+          <span class="field-count" id="nickCount">0/16</span>
+        </div>
+        <div class="err" id="joinErr" role="alert"></div>
+        <button class="cta" id="joinBtn" type="submit">
+          <span>Rejoindre l'équipage</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="fine">Ton téléphone devient une pièce du vaisseau.</p>
+      </form>
+    </section>
+
+    <!-- FULL -->
+    <section class="view center" id="v-full">
+      <div class="state-icon danger">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 50 50 14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      </div>
+      <h2 class="state-title">Partie complète</h2>
+      <p class="state-text">L'équipage compte déjà 20 pilotes.<br>Regarde l'écran et encourage ton équipe !</p>
+      <button class="ghost" id="retryBtn" type="button">Réessayer</button>
+    </section>
+
+    <!-- KICKED -->
+    <section class="view center" id="v-kicked">
+      <div class="state-icon">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="8" width="28" height="48" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M28 48h8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      </div>
+      <h2 class="state-title">Session déplacée</h2>
+      <p class="state-text">Ton pilote est maintenant contrôlé depuis un autre appareil.</p>
+      <button class="ghost" id="reclaimBtn" type="button">Reprendre ici</button>
+    </section>
+
+    <!-- GAME -->
+    <section class="view" id="v-game">
+      <header class="hud">
+        <div class="pilot" id="pilot">
+          <span class="pilot-dot"></span>
+          <span class="pilot-txt">
+            <span class="pilot-name" id="hudNick"></span>
+            <span class="pilot-post" id="hudPost"><svg class="hold-ring" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/></svg><span id="hudPostTxt"></span></span>
+          </span>
+        </div>
+        <div class="phase" id="hudPhase"><i></i><span></span></div>
+      </header>
+      <div class="buttons" id="buttons"></div>
+      <footer class="foot" id="foot"></footer>
+    </section>
+
+    <!-- VOTE -->
+    <section class="view" id="v-vote">
+      <header class="vote-head">
+        <div class="vote-kicker">Vote d'éjection</div>
+        <h2 class="vote-title" id="voteTitle">Qui est le saboteur ?</h2>
+        <div class="vote-timer"><i id="voteBar"></i></div>
+        <div class="vote-sub" id="voteSub"></div>
+      </header>
+      <div class="vote-list" id="voteList"></div>
+      <button class="vote-skip" id="voteSkip" type="button">Personne · passer</button>
+    </section>
+
+    <!-- EJECTED -->
+    <section class="view center" id="v-ejected">
+      <div class="ej-anas"><img src="/avatars/anas/bust.png" alt="Anas" draggable="false"></div>
+      <div class="am-bubble static"><b>Anas · Commandant</b><span id="ejectedLine">Tu as été éjecté… Regarde l'écran pour la suite.</span></div>
+      <h2 class="state-title">Tu as été éjecté</h2>
+      <p class="state-text">Tes commandes sont désactivées.</p>
+    </section>
+  </main>
+
+  <!-- Overlays -->
+  <div class="overlay" id="overlay" aria-live="assertive"></div>
+  <div class="hitflash" id="hitflash"></div>
+  <div class="glitchfx" id="glitchfx" aria-hidden="true"></div>
+  <!-- Anas (team avatar) messages -->
+  <div class="anas-msg" id="anasMsg" aria-live="polite"><img alt="" draggable="false"><div class="am-bubble"><b>Anas · Commandant</b><span></span></div></div>
+  <!-- Secret role panel (round 3): opened by holding the role name 2 s -->
+  <div class="secret" id="secret" role="dialog" aria-modal="true"></div>
+  <div class="netbar" id="netbar"><i></i>Reconnexion…</div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/play.js"></script>
+</body>
+</html>
