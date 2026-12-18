@@ -683,6 +683,11 @@ io.on('connection', (socket) => {
     const nick = cleanNickname(msg.nickname);
     if (!nick) return reply({ ok: false, error: 'empty' });
     if (players.size >= MAX_PLAYERS) {
+      // free the slot of the player who left first (still waiting to reconnect)
+      const gone = [...players.values()].filter((q) => !q.connected).sort((x, y) => x.disconnectedAt - y.disconnectedAt)[0];
+      if (gone) removePlayer(gone);
+    }
+    if (players.size >= MAX_PLAYERS) {
       return reply({ ok: false, error: 'full' });
     }
     const p = {

@@ -171,6 +171,7 @@ export function createUI({ sound }) {
       [...$('crewSlots').children].forEach((el, i) => el.classList.toggle('on', i < n));
       lastCount = n;
     }
+    renderCrew(act);
     const uncovered = [];
     for (const r of ROLES) {
       const names = act.filter((p) => p.roles.includes(r)).map((p) => p.nickname);
@@ -181,7 +182,7 @@ export function createUI({ sound }) {
         $('rcn-' + r).innerHTML = names.map((nm) => `<span class="nm">${esc(nm)}</span>`).join('') || `<span class="nm wait">${t('lobby.waitPilot')}</span>`;
         if (lastNames[r] !== undefined) {
           const c = $('rc-' + r);
-          c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+          c.classList.remove('rc-bump'); void c.offsetWidth; c.classList.add('rc-bump');
         }
         lastNames[r] = key;
       }
@@ -189,6 +190,33 @@ export function createUI({ sound }) {
     }
     $('uncovered').innerHTML = uncovered.length ? `<i class="ico alert"></i> ${t('lobby.uncovered', { roles: uncovered.join(', ') })}` : '';
     $('lobbyTicker').textContent = t(n === 0 ? 'lobby.wait' : n < 3 ? 'lobby.few' : n >= 20 ? 'lobby.full' : 'lobby.ready');
+  }
+
+  // CREW list: one entry per connected player, with an icon per role.
+  const crewEls = new Map();
+  function renderCrew(act) {
+    const box = $('crewList');
+    const ids = new Set(act.map((p) => p.id));
+    for (const [id, el] of crewEls) {
+      if (ids.has(id)) continue;
+      crewEls.delete(id);
+      el.classList.add('out');
+      setTimeout(() => el.remove(), 450);
+    }
+    for (const p of act) {
+      let el = crewEls.get(p.id);
+      const html = `<span class="cn">${esc(p.nickname)}</span><span class="cr">${p.roles.map((r) => `<i style="--c:${ROLE_META[r].color}">${ROLE_ICONS[r]}</i>`).join('')}</span>`;
+      if (!el) {
+        el = document.createElement('div');
+        el.className = 'crew-p in';
+        crewEls.set(p.id, el);
+        box.appendChild(el);
+      }
+      if (el._h !== html) { el.innerHTML = html; el._h = html; }
+    }
+    box.dataset.empty = t('lobby.noCrew');
+    box.classList.toggle('empty', act.length === 0);
+    box.classList.toggle('dense', act.length > 12);
   }
 
   function flyIn(nickname, role) {

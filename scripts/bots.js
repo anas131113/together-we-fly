@@ -35,7 +35,7 @@ function makeBot(i) {
       socket.emit('join', { nickname: bot.nickname }, (res) => {
         if (!res || !res.ok) {
           bot.refused = true;
-          console.log(`  ✖ bot ${i} (${bot.nickname}) refusé : ${res && res.message}`);
+          console.log(`  ✖ bot ${i} (${bot.nickname}) refusé : ${res && (res.error || res.message)}`);
           socket.disconnect();
           return;
         }

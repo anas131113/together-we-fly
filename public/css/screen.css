@@ -185,7 +185,7 @@ body[data-step="countdown"] .hud { opacity: .45; }
   overflow: hidden;
 }
 .rcard::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--c); box-shadow: 0 0 1rem var(--c); }
-.rcard.flash { animation: rflash .8s var(--ease-out); }
+.rcard.rc-bump { animation: rflash .8s var(--ease-out); }
 @keyframes rflash { 0% { background: rgba(var(--rgb), .55); } }
 .rcard-icon { width: 3rem; height: 3rem; color: var(--c); filter: drop-shadow(0 0 .6rem rgba(var(--rgb), .8)); }
 .rcard-icon svg { width: 100%; height: 100%; }
@@ -766,3 +766,53 @@ body[data-cast="right"] .fin-wrap { top: 41%; }
   .hud-round, .hud-label { font-size: 1.4rem; }
 }
 .rcard-names.many .nm { font-size: .85rem; padding: .1rem .45rem; }
+
+/* ============ LOBBY v3: all 5 role cards + CREW list, never covered ============ */
+body[data-step="lobby"] .cast { z-index: 9; }
+body[data-step="lobby"] .fig { --h: 46vh !important; }
+.lobby-right { top: 3.5rem; bottom: 3.5rem; transform: none; width: 46rem; right: 4rem; gap: .8rem; justify-content: center; }
+.crew-card { padding: 1rem 1.6rem 1.2rem; flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.crew-count b { font-size: 4rem; }
+.crew-slots { display: none !important; }
+.crew-head { margin-top: .6rem; font-size: 1.25rem; font-weight: 700; color: var(--txt-2); }
+.crew-list { margin-top: .5rem; display: flex; flex-wrap: wrap; align-content: flex-start; gap: .35rem 1.6rem; min-height: 0; }
+.crew-list.empty::before { content: attr(data-empty); color: var(--txt-3); font-size: 1.4rem; font-weight: 600; }
+.crew-p { display: flex; align-items: center; gap: .5rem; min-width: 0; transition: opacity .45s, transform .45s; }
+.crew-p.in { animation: crewIn .55s var(--ease-spring); }
+.crew-p.out { opacity: 0; transform: translateX(1rem); }
+@keyframes crewIn { from { opacity: 0; transform: translateY(.8rem) scale(.9); } }
+.crew-p .cn { font-size: 2.1rem; font-weight: 700; color: #fff; white-space: nowrap; }
+.crew-p .cr { display: flex; gap: .15rem; flex: none; }
+.crew-p .cr i { width: 1.5rem; height: 1.5rem; color: var(--c); display: block; }
+.crew-p .cr i svg { width: 100%; height: 100%; display: block; }
+.crew-list.dense .cn { font-size: 1.75rem; }
+.role-cards { gap: .5rem; flex: none; }
+.rcard { padding: .55rem 1.1rem; grid-template-columns: 2.6rem 1fr auto; gap: .8rem; }
+.rcard-icon { width: 2.4rem; height: 2.4rem; }
+.rcard-name { font-size: 1.25rem; }
+.rcard-names { margin-top: .3rem; gap: .3rem; min-height: 0; }
+.rcard-names .nm { font-size: 1.55rem; padding: .1rem .7rem; }
+.rcard-names.many .nm { font-size: 1.35rem; padding: .05rem .55rem; }
+.rcard-count { font-size: 2.2rem; }
+.uncovered { min-height: 0; }
+body[data-step="lobby"] .subtitle { left: calc(50vw - 6rem) !important; width: calc(100vw - 92rem) !important; }
+@media (orientation: landscape) and (max-height: 560px) {
+  .lobby-right { top: 1.2vh; bottom: 60px; width: 52%; right: 2%; gap: 4px; }
+  .crew-card { padding: 4px 10px 6px; }
+  .crew-card .hud-label { display: none; }
+  .crew-count b { font-size: 3rem; }
+  .crew-head { display: none; }
+  .crew-list { margin-top: 2px; gap: 1px 12px; }
+  .crew-p .cn { font-size: 14px; }
+  .crew-list.dense .cn { font-size: 12px; }
+  .crew-p .cr i { width: 10px; height: 10px; }
+  .role-cards { gap: 3px; }
+  .rcard { padding: 2px 8px; gap: 6px; grid-template-columns: 18px 1fr auto; }
+  .rcard-icon { width: 18px; height: 18px; }
+  .rcard > div:nth-child(2) { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .rcard-name { font-size: 12px; flex: none; width: 92px; }
+  .rcard-names { margin-top: 0; flex-wrap: wrap; }
+  .rcard-names .nm, .rcard-names.many .nm { font-size: 12px !important; padding: 0 6px !important; }
+  .rcard-count { font-size: 16px; }
+  body[data-step="lobby"] .subtitle { display: none !important; }
+}
