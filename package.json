@@ -1,0 +1,20 @@
+{
+  "name": "one-ship-30-pilots",
+  "version": "1.0.0",
+  "description": "Jeu multijoueur temps réel : toute la salle pilote un seul vaisseau.",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "bots": "node scripts/bots.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1"
+  }
+}
