@@ -1,0 +1,18 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: together-we-fly
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /play
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      # Secret: entered once in the Render dashboard (never committed, the repo is public)
+      - key: HOST_KEY
+        sync: false
+      - key: PUBLIC_URL
+        value: https://together-we-fly.onrender.com
