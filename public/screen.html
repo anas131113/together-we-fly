@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ONE SHIP — Un vaisseau, une équipe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/screen.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body data-step="lobby">
+  <canvas id="gl"></canvas>
+  <div class="frame-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <!-- ================= HUD (in game) ================= -->
+  <div class="hud" id="hud">
+    <div class="hud-tl glass">
+      <div class="hud-label">Score</div>
+      <div class="hud-score" id="hudScore">0</div>
+      <div class="hud-chips">
+        <span class="chip"><i class="ico star"></i><b id="hudStars">0</b></span>
+        <span class="chip"><i class="ico rock"></i><b id="hudRocks">0</b></span>
+        <span class="chip danger"><i class="ico hit"></i><b id="hudHits">0</b></span>
+      </div>
+    </div>
+
+    <div class="hud-tc">
+      <div class="hud-round" id="hudRound">Manche 1 · Le Chaos</div>
+      <div class="timer" id="timer">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="t-track" cx="100" cy="100" r="88"/>
+          <circle class="t-prog" id="timerProg" cx="100" cy="100" r="88"/>
+        </svg>
+        <div class="t-digits" id="timerDigits">1:30</div>
+        <div class="t-sub">Survivez</div>
+      </div>
+    </div>
+
+    <div class="hud-tr glass">
+      <div class="hud-label">Coque</div>
+      <div class="hull" id="hudHull"></div>
+      <div class="hud-label mt">Bouclier <span id="shieldState" class="state">Prêt</span></div>
+      <div class="energy"><i id="hudShield"></i></div>
+      <div class="crew"><span class="dot"></span><b id="hudCrew">0</b> / 20 pilotes</div>
+    </div>
+
+    <div class="hud-bc" id="hudRoles"></div>
+  </div>
+
+  <div class="popups" id="popups"></div>
+  <div class="alerts" id="alerts"></div>
+
+  <!-- ================= LOBBY ================= -->
+  <section class="scr" id="s-lobby">
+    <div class="lobby-left">
+      <div class="brand">
+        <div class="brand-kicker">Projet soft skills · Expérience collective</div>
+        <h1 class="brand-title">ONE<span>SHIP</span></h1>
+        <div class="brand-sub">Un vaisseau · Une équipe</div>
+      </div>
+      <div class="qr-frame">
+        <div class="qr-glow"></div>
+        <img id="lobbyQr" alt="QR code pour rejoindre la partie">
+        <div class="qr-scan"></div>
+        <i class="qc tl"></i><i class="qc tr"></i><i class="qc bl"></i><i class="qc br"></i>
+      </div>
+      <div class="join-cta">Scannez pour embarquer</div>
+      <div class="join-url" id="lobbyUrl"></div>
+    </div>
+
+    <div class="lobby-right">
+      <div class="crew-card glass">
+        <div class="hud-label">Pilotes connectés</div>
+        <div class="crew-count"><b id="lobbyCount">0</b><span>/ 20</span></div>
+        <div class="crew-slots" id="crewSlots"></div>
+      </div>
+      <div class="role-cards" id="roleCards"></div>
+      <div class="uncovered" id="uncovered"></div>
+    </div>
+
+    <div class="lobby-bottom">
+      <div class="ticker" id="lobbyTicker">Le vaisseau attend son équipage…</div>
+    </div>
+    <div class="flyins" id="flyins"></div>
+  </section>
+
+  <!-- ================= TITLE CARD ================= -->
+  <section class="scr" id="s-title">
+    <div class="title-wrap">
+      <div class="title-kicker" id="titleKicker">Manche 1 / 3</div>
+      <h2 class="title-main" id="titleMain">Le Chaos</h2>
+      <div class="title-rule" id="titleRule">Interdit de parler !</div>
+      <div class="title-meta">
+        <span><b>90</b> secondes</span><i></i><span><b>5</b> points de coque</span><i></i><span>Objectif : <b>survivre</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PLANNING ================= -->
+  <section class="scr" id="s-planning">
+    <div class="plan-wrap">
+      <div class="title-kicker">Manche 2 / 3 · Le Plan</div>
+      <h2 class="plan-title">Organisez-vous !</h2>
+      <div class="plan-ring">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="t-track" cx="100" cy="100" r="90"/><circle class="t-prog" id="planProg" cx="100" cy="100" r="90"/></svg>
+        <div class="plan-digits" id="planDigits">60</div>
+        <div class="plan-sub">secondes</div>
+      </div>
+      <div class="plan-tips">
+        <div class="tip glass"><b>01</b><span>Choisissez un chef de bord</span></div>
+        <div class="tip glass"><b>02</b><span>Mettez-vous d'accord sur des signaux</span></div>
+        <div class="tip glass"><b>03</b><span>Pilotes et tireurs : synchronisez-vous</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COUNTDOWN ================= -->
+  <section class="scr" id="s-countdown">
+    <div class="cd" id="cd"></div>
+  </section>
+
+  <!-- ================= END BANNER ================= -->
+  <section class="scr" id="s-banner">
+    <div class="banner" id="banner"></div>
+  </section>
+
+  <!-- ================= RESULTS ================= -->
+  <section class="scr" id="s-results">
+    <div class="res-wrap">
+      <div class="res-head">
+        <div class="title-kicker" id="resKicker">Manche 1 / 3 · Résultats</div>
+        <h2 class="res-title" id="resTitle">Le Chaos</h2>
+        <div class="res-outcome" id="resOutcome"></div>
+      </div>
+      <div class="res-grid">
+        <div class="res-stats">
+          <div class="stat glass" style="--c: #ffc24a"><div class="stat-ico"><i class="ico star"></i></div><div class="stat-label">Étoiles collectées</div><div class="stat-val" data-k="stars">0</div><div class="stat-pts" data-p="stars"></div></div>
+          <div class="stat glass" style="--c: var(--laser)"><div class="stat-ico"><i class="ico rock"></i></div><div class="stat-label">Astéroïdes détruits</div><div class="stat-val" data-k="destroyed">0</div><div class="stat-pts" data-p="destroyed"></div></div>
+          <div class="stat glass" style="--c: var(--danger)"><div class="stat-ico"><i class="ico hit"></i></div><div class="stat-label">Chocs subis</div><div class="stat-val" data-k="hits">0</div><div class="stat-pts" data-p="hits"></div></div>
+          <div class="stat glass" style="--c: var(--accent)"><div class="stat-ico"><i class="ico clock"></i></div><div class="stat-label">Temps de survie</div><div class="stat-val" data-k="time">0:00</div><div class="stat-pts" data-p="time"></div></div>
+          <div class="total glass">
+            <div class="hud-label">Score final</div>
+            <div class="total-val" id="resTotal">0</div>
+          </div>
+        </div>
+        <div class="debrief glass">
+          <div class="debrief-head"><span class="pulse"></span>Débrief</div>
+          <ol id="resQuestions"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VOTE ================= -->
+  <section class="scr" id="s-vote">
+    <div class="vote-wrap">
+      <div class="title-kicker">Manche 3 · Le Sabotage</div>
+      <h2 class="vote-h">Vote d'éjection</h2>
+      <p class="vote-lead">Qui est le saboteur ? <b>Débattez</b>, puis votez sur votre téléphone.</p>
+      <div class="vote-mid">
+        <div class="plan-ring vote-ring" id="voteRing">
+          <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="t-track" cx="100" cy="100" r="90"/><circle class="t-prog" id="voteProg" cx="100" cy="100" r="90"/></svg>
+          <div class="plan-digits" id="voteDigits">30</div>
+          <div class="plan-sub">secondes</div>
+        </div>
+        <div class="vote-count glass"><b id="voteCount">0</b><span>/ <i id="voteTotal">0</i> ont voté</span></div>
+      </div>
+      <div class="vote-chips" id="voteChips"></div>
+      <p class="vote-note">Personne ne voit pour qui vous votez · égalité = personne n'est éjecté</p>
+    </div>
+  </section>
+
+  <!-- ================= VOTE REVEAL ================= -->
+  <section class="scr" id="s-reveal">
+    <div class="rev-wrap">
+      <div class="title-kicker" id="revKicker">Dépouillement</div>
+      <div class="rev-tally" id="revTally"></div>
+      <div class="rev-eject" id="revEject"></div>
+      <div class="rev-verdict" id="revVerdict"></div>
+      <div class="rev-sabs" id="revSabs"></div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL ================= -->
+  <section class="scr" id="s-final">
+    <div class="fin-wrap">
+      <div class="res-head">
+        <div class="title-kicker">Mission terminée</div>
+        <h2 class="res-title">Le bilan de l'équipage</h2>
+      </div>
+      <div class="fin-grid">
+        <div class="chart glass" id="chart"></div>
+        <div class="fin-side">
+          <div class="debrief glass">
+            <div class="debrief-head"><span class="pulse"></span>Débrief final</div>
+            <ol id="finQuestions"></ol>
+          </div>
+          <div class="fin-vote glass" id="finVote"></div>
+          <div class="skills" id="skills"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CREDITS ================= -->
+  <section class="scr" id="s-credits">
+    <div class="cred-wrap">
+      <div class="title-kicker">Merci d'avoir joué</div>
+      <h2 class="cred-title">ONE<span>SHIP</span></h2>
+      <p class="cred-sub">Un vaisseau · Une équipe</p>
+      <div class="cred-by">Un jeu créé par <b>Anas</b><i></i><b>Dhia</b><i></i><b>Nesrine</b></div>
+    </div>
+  </section>
+
+  <!-- ================= Always-on bits ================= -->
+  <div class="qr-corner glass" id="qrCorner">
+    <img id="qrImg" alt="QR code pour rejoindre">
+    <div>
+      <div class="qr-label">Rejoindre</div>
+      <div class="qr-url" id="qrUrl"></div>
+    </div>
+  </div>
+
+  <nav class="dock glass" id="dock" aria-label="Contrôles de l'hôte">
+    <button class="dock-main" data-act="next"><kbd>Espace</kbd><span id="dockNext">Lancer la manche 1</span></button>
+    <button data-act="mute" title="Son (M)"><kbd>M</kbd><span id="dockMute">Son</span></button>
+    <button data-act="full" title="Plein écran (F)"><kbd>F</kbd><span>Plein écran</span></button>
+    <button data-act="vote" title="Vote (V)"><kbd>V</kbd><span>Vote</span></button>
+    <button data-act="reset" title="Reset (R)"><kbd>R</kbd><span id="dockReset">Reset</span></button>
+  </nav>
+
+  <div class="audio-hint" id="audioHint">Cliquez n'importe où pour activer le son</div>
+  <div class="host-warn" id="hostWarn">Clé hôte invalide : commandes désactivées</div>
+  <div class="debug" id="debug"></div>
+  <div class="toast" id="toast"></div>
+  <div class="flash" id="flash"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/screen/main.js"></script>
+</body>
+</html>
