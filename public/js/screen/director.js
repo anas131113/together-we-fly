@@ -8,7 +8,8 @@ const IDLE_SECONDS = 5;
 const IDLE_COOLDOWN = 15;
 const JOIN_GAP = 4;
 const LOBBY_REPEAT = 38;
-const PLANNING_TIP_EVERY = 13;
+let PLANNING_TIP_EVERY = 13;
+let FIRST_TIP = 10;
 
 export function createDirector({ cast, flow, game, ui }) {
   const timers = [];
@@ -58,7 +59,7 @@ export function createDirector({ cast, flow, game, ui }) {
         cast.cut();
         cast.setLayout('planning');
         cast.say('planning_start', {}, { pause: 0.6 });
-        tipNext = 10;
+        tipNext = FIRST_TIP;
         break;
       case 'countdown':
         cast.cut();
@@ -186,5 +187,7 @@ export function createDirector({ cast, flow, game, ui }) {
     }
   }
 
-  return { update, onJoin, onGlitch, onInterference, onVoteResult };
+  function setFast() { PLANNING_TIP_EVERY = 4; FIRST_TIP = 3.5; }
+
+  return { setFast, update, onJoin, onGlitch, onInterference, onVoteResult };
 }

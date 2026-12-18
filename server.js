@@ -17,6 +17,8 @@ const QRCode = require('qrcode');
 const PORT = Number(process.env.PORT) || 3000;
 const HOST_KEY = process.env.HOST_KEY || 'dev';
 const PUBLIC_URL = (process.env.PUBLIC_URL || '').replace(/\/+$/, '');
+// FAST=1 → short test mode (rounds 15 s, planning 10 s, vote 10 s, faster avatar typing). Never use it live.
+const FAST = process.env.FAST === '1';
 
 const MAX_PLAYERS = 20;
 const NICK_MAX = 16;
@@ -26,7 +28,7 @@ const LASER_RATIO = 0.6;
 const LASER_COOLDOWN_MS = 2500;
 const INTERFERENCE_COOLDOWN_MS = 4000;
 const GLITCH_DURATION_MS = 3000;
-const VOTE_DURATION_MS = 30_000;
+const VOTE_DURATION_MS = FAST ? 10_000 : 30_000;
 
 const ROLES = ['left', 'right', 'engine', 'shield', 'laser'];
 const ROLE_LABELS = {
@@ -564,6 +566,7 @@ io.on('connection', (socket) => {
       roles: ROLES,
       roleLabels: ROLE_LABELS,
       maxPlayers: MAX_PLAYERS,
+      fast: FAST,
     });
     scheduleRoster();
     if (game.phase === 'vote' && game.vote) socket.emit('vote:state', voteState());

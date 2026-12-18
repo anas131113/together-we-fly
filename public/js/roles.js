@@ -2,11 +2,11 @@
 export const ROLES = ['left', 'right', 'engine', 'shield', 'laser'];
 
 export const ROLE_META = {
-  left:   { label: 'Propulseur gauche', short: 'GAUCHE',   emoji: '⬅️', color: 'var(--left)',   rgb: 'var(--left-rgb)',   hint: 'Tourne le vaisseau à droite' },
-  right:  { label: 'Propulseur droit',  short: 'DROITE',   emoji: '➡️', color: 'var(--right)',  rgb: 'var(--right-rgb)',  hint: 'Tourne le vaisseau à gauche' },
-  engine: { label: 'Moteur',            short: 'MOTEUR',   emoji: '⬆️', color: 'var(--engine)', rgb: 'var(--engine-rgb)', hint: 'Fait avancer le vaisseau' },
-  shield: { label: 'Bouclier',          short: 'BOUCLIER', emoji: '🛡️', color: 'var(--shield)', rgb: 'var(--shield-rgb)', hint: 'Active le bouclier (50 % du groupe)' },
-  laser:  { label: 'Laser',             short: 'LASER',    emoji: '🔫', color: 'var(--laser)',  rgb: 'var(--laser-rgb)',  hint: 'Tir quand 60 % du groupe appuie' },
+  left:   { label: 'Propulseur gauche', short: 'GAUCHE',   color: 'var(--left)',   rgb: 'var(--left-rgb)',   hint: 'Tourne le vaisseau à gauche' },
+  right:  { label: 'Propulseur droit',  short: 'DROITE',   color: 'var(--right)',  rgb: 'var(--right-rgb)',  hint: 'Tourne le vaisseau à droite' },
+  engine: { label: 'Moteur',            short: 'MOTEUR',   color: 'var(--engine)', rgb: 'var(--engine-rgb)', hint: 'Fait avancer le vaisseau' },
+  shield: { label: 'Bouclier',          short: 'BOUCLIER', color: 'var(--shield)', rgb: 'var(--shield-rgb)', hint: 'Active le bouclier (50 % du groupe)' },
+  laser:  { label: 'Laser',             short: 'LASER',    color: 'var(--laser)',  rgb: 'var(--laser-rgb)',  hint: 'Tir quand 60 % du groupe appuie' },
 };
 
 const svg = (inner) =>

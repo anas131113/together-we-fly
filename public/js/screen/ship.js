@@ -233,8 +233,10 @@ export function createShip(scene) {
     return { outer, inner };
   });
   const sideFlames = {
-    left: flame(ROLE_HEX.left, 0.13, 7),
-    right: flame(ROLE_HEX.right, 0.13, 9),
+    // a side flame fires for the OPPOSITE button (right nozzle turns the ship left),
+    // so it takes the colour of the group that presses it
+    left: flame(ROLE_HEX.right, 0.13, 7),
+    right: flame(ROLE_HEX.left, 0.13, 9),
   };
   sideFlames.left.position.set(-2.5, 0.05, 1.9);
   sideFlames.right.position.set(2.5, 0.05, 1.9);

@@ -6,9 +6,11 @@
   --bg-0: #03040b;
   --bg-1: #070a18;
   --bg-2: #0c1126;
-  --glass: rgba(18, 26, 56, 0.42);
-  --glass-strong: rgba(14, 20, 44, 0.72);
-  --line: rgba(140, 170, 255, 0.16);
+  --glass: #0b1022;
+  --glass-strong: #0a0e1e;
+  --panel: #0b1022;
+  --panel-2: #10162c;
+  --line: rgba(160, 185, 255, 0.14);
   --line-strong: rgba(160, 190, 255, 0.34);
 
   /* Text */
@@ -35,8 +37,10 @@
   --laser-rgb: 255, 59, 78;
 
   /* Type */
-  --font-display: 'Orbitron', 'Rajdhani', system-ui, sans-serif;
-  --font-ui: 'Rajdhani', 'Exo 2', system-ui, sans-serif;
+  /* Oxanium only for big titles and big numbers; Barlow for everything else */
+  --font-title: 'Oxanium', 'Barlow', system-ui, sans-serif;
+  --font-display: 'Barlow', system-ui, sans-serif;
+  --font-ui: 'Barlow', system-ui, sans-serif;
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
   --fs-md: 1rem;

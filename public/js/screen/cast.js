@@ -19,6 +19,7 @@ const LAYOUT_CAST = {
 const LAYOUT_FLIP = { trio: ['nesrine'], credits: ['nesrine'], planning: ['nesrine'], right: ['anas'] };
 
 export function createCast({ sound }) {
+  let speed = 1; // FAST test mode: > 1 = shorter lines, faster typing
   let cfg = null;
   let layout = 'none';
   let current = null; // item being spoken
@@ -222,7 +223,7 @@ export function createCast({ sound }) {
     item.hasVoice = false;
     item.ending = false;
     // Reading time without voice: ~ 14 characters / s + margin.
-    item.dur = Math.max(2.8, Math.min(10, 1.3 + item.text.length / 14));
+    item.dur = Math.max(2.8, Math.min(10, 1.3 + item.text.length / 14)) / speed;
     stats[item.who] = (stats[item.who] || 0) + 1;
     stats.log.push({ t: Math.round(clock * 10) / 10, event: item.event, who: item.who, text: item.text });
     if (stats.log.length > 300) stats.log.shift();
@@ -282,7 +283,7 @@ export function createCast({ sound }) {
       item.t += dt;
       // letter-by-letter typing (~38 chars / s)
       const before = Math.floor(item.typed);
-      item.typed = Math.min(item.text.length, item.typed + dt * 38);
+      item.typed = Math.min(item.text.length, item.typed + dt * 38 * speed);
       const n = Math.floor(item.typed);
       if (n !== before) item.box.querySelector('.sub-text').textContent = item.text.slice(0, n);
       if (item.hasVoice) target = sound.voiceLevel();
@@ -309,6 +310,7 @@ export function createCast({ sound }) {
   }
 
   return {
+    setSpeed: (k) => (speed = k),
     ready,
     say,
     cut,

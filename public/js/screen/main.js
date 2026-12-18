@@ -6,7 +6,7 @@ import { createStage } from './stage.js';
 import { createBackground } from './background.js';
 import { createShip } from './ship.js';
 import { createParticles, createDebris, createLaserBeam } from './fx.js';
-import { createGame } from './game.js';
+import { createGame, RULES } from './game.js';
 import { createCameraRig } from './camera.js';
 import { createSound } from './sound.js';
 import { createUI } from './ui.js';
@@ -71,6 +71,14 @@ ui.setStep('lobby');
 
 socket.on('hello', (h) => {
   isHost = h.isHost;
+  if (h.fast) {
+    // FAST=1 test mode (server env): short rounds for bot tests
+    RULES.ROUND_TIME = 15;
+    flow.setPlanningTime(10);
+    cast.setSpeed(2.5);
+    director.setFast();
+    document.body.classList.add('fast');
+  }
   document.body.classList.toggle('host', isHost);
   document.body.classList.toggle('not-host', !isHost);
   // First connection of the host screen: start from a clean lobby.
@@ -111,7 +119,7 @@ socket.on('player:joined', ({ id, nickname }) => {
 });
 socket.on('alert', (a) => {
   if (flow.step !== 'playing') return;
-  ui.alert('⚠️ ' + a.text, a.kind || '');
+  ui.alert(a.text, a.kind || '');
   if (a.role) { ui.interference(a.role); director.onInterference(a.role); }
   sound.play('glitch');
 });
@@ -144,7 +152,7 @@ game.on('destroy', (e) => {
   rig.shake(0.12);
   if (inRound()) { popupAt(e.x, e.z, '+5', 'laser'); ui.bumpScore(); }
 });
-game.on('star', (e) => { sound.play('star'); popupAt(e.x, e.z, '+10 ★', 'plus'); ui.bumpScore(); });
+game.on('star', (e) => { sound.play('star'); popupAt(e.x, e.z, '+10', 'plus'); ui.bumpScore(); });
 game.on('hit', (e) => {
   sound.play('hit');
   sound.play('explosion', 0.7);

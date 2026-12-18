@@ -201,7 +201,8 @@ export function createGame({ scene, ship, particles, debris, beam }) {
     if (st.mode === 'showcase') {
       let left = p.left, right = p.right;
       if (reverse) [left, right] = [right, left];
-      s.omega = damp(s.omega, (right - left) * RULES.TURN_RATE * 0.7, 4, dt);
+      // same direction as in flight: "Gauche" turns the ship to its left
+      s.omega = damp(s.omega, (left - right) * RULES.TURN_RATE * 0.7, 4, dt);
       s.heading += s.omega * dt;
       s.vx = s.vz = 0;
       const sh = st.shield;
@@ -215,8 +216,9 @@ export function createGame({ scene, ship, particles, debris, beam }) {
     if (s.alive) {
       let left = p.left, right = p.right;
       if (reverse) [left, right] = [right, left];
-      // left thruster turns the ship right (heading decreases), right thruster turns it left
-      const target = (right - left) * RULES.TURN_RATE;
+      // "Gauche" button turns the ship LEFT (heading increases), "Droite" turns it RIGHT.
+      // (Glitch swaps left/right just above, so it reverses this for 3 s.)
+      const target = (left - right) * RULES.TURN_RATE;
       s.omega = damp(s.omega, target, 5, dt);
       s.heading += s.omega * dt;
       const fx = -Math.sin(s.heading), fz = -Math.cos(s.heading);
@@ -321,10 +323,11 @@ export function createGame({ scene, ship, particles, debris, beam }) {
     let left = p.left, right = p.right;
     if (reverse) [left, right] = [right, left];
     const alive = s.alive ? 1 : 0;
+    // Realistic flames: to turn LEFT, the thruster on the RIGHT side fires (and vice versa).
     ship.update(dt, t, {
       engine: p.engine * alive,
-      left: left * alive,
-      right: right * alive,
+      left: right * alive,
+      right: left * alive,
       shieldOn: st.shield.on,
       shieldLow: st.shield.energy < 0.25,
       omega: s.omega,
@@ -344,11 +347,12 @@ export function createGame({ scene, ship, particles, debris, beam }) {
           });
         }
       }
-      for (const [side, pw] of [['left', left], ['right', right]]) {
+      // [nozzle side, power, colour of the group pressing]: the opposite nozzle fires
+      for (const [side, pw, role] of [['right', left, 'left'], ['left', right, 'right']]) {
         if (pw > 0.02) {
           particles.stream('side' + side, ship.sideWorld(side, tmp), back, inherit, {
             dt, rate: 30 + 90 * pw, speed: 3 + 7 * pw, spread: 0.4,
-            color: ROLE_HEX[side], intensity: 3, size: 0.35, sizeEnd: 0.02, life: 0.35, drag: 2,
+            color: ROLE_HEX[role], intensity: 3, size: 0.35, sizeEnd: 0.02, life: 0.35, drag: 2,
           });
         }
       }

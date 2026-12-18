@@ -11,6 +11,7 @@ const { io } = require('socket.io-client');
 const args = process.argv.slice(2);
 const count = Math.max(1, Number(args.find((a) => /^\d+$/.test(a))) || 10);
 const urlIdx = args.indexOf('--url');
+const FAST = process.env.FAST === '1'; // match the server's short test rounds
 const URL = urlIdx >= 0 ? args[urlIdx + 1] : `http://localhost:${process.env.PORT || 3000}`;
 const CHURN = args.includes('--churn');
 
@@ -78,7 +79,7 @@ function makeBot(i) {
       if (phase !== 'playing' || !bot.saboteur || bot.glitchUsed) return;
       bot.glitchTimer = setTimeout(() => {
         socket.emit('glitch', {}, (res) => console.log(`  ⚡ ${bot.nickname} GLITCH → ${res && res.ok ? 'ok' : res && res.error}`));
-      }, 10000 + Math.random() * 30000);
+      }, FAST ? 3000 + Math.random() * 8000 : 10000 + Math.random() * 30000);
     });
 
     socket.on('kicked', () => socket.disconnect());

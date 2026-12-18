@@ -538,3 +538,34 @@ body.glitching #app { animation: shakeApp .3s 3; filter: hue-rotate(40deg) satur
   95% { transform: translate(-1px, 0) skewX(-4deg); }
 }
 .secret-anas.villain .am-bubble span { color: #ffd6dc; }
+
+/* =====================================================================
+   DESIGN PASS — phone: solid panels, readable labels, one accent.
+   Oxanium only for big titles/numbers; Barlow everywhere else.
+   ===================================================================== */
+body *:not(.ov-go) { text-shadow: none !important; }
+body * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.brand-title, .ov-go, .cool-txt, .state-title, .secret-title, .vote-title, .ov-banner .big, .ctl-name {
+  font-family: var(--font-title) !important; font-weight: 700 !important; letter-spacing: .01em !important;
+}
+.brand-title { background: none !important; -webkit-text-fill-color: #fff !important; color: #fff !important; }
+.field-label, .ghost, .foot, .laser-txt small, .cool-lbl, .ov-reveal .kicker, .ov-reveal .names, .ov-banner .small, .pilot-post,
+.secret-kicker, .glitch-btn .g-main, .secret-close, .vote-kicker, .vote-sub, .vote-skip, .am-bubble b, .cta, .brand-sub, .state-title, .ov-banner .big {
+  text-transform: none !important; letter-spacing: .01em !important;
+}
+.field-label, .secret-kicker, .vote-kicker, .cool-lbl, .ov-reveal .kicker { font-size: .95rem !important; font-weight: 600; color: var(--txt-2); font-family: var(--font-ui) !important; }
+.brand-sub { font-size: 1rem !important; letter-spacing: .02em !important; color: var(--txt-2); font-family: var(--font-ui) !important; font-weight: 500; }
+.cta { font-family: var(--font-ui) !important; font-size: 1.1rem !important; font-weight: 700 !important; background: var(--accent) !important; box-shadow: none !important; }
+.cta::after { display: none !important; }
+.card, .glass, .secret-card, .vote-card, .am-bubble, .ctl, .pilot {
+  background-color: #0b1022 !important; background-image: none !important; border: 1px solid rgba(160, 185, 255, .16) !important; box-shadow: none !important;
+}
+.ctl.on, .ctl.pressed, .ctl:active { box-shadow: inset 0 0 0 2px rgba(var(--rgb), .9) !important; background-color: rgba(var(--rgb), .14) !important; }
+.ctl-icon, .ctl-icon svg { filter: none !important; }
+.am-bubble b { font-family: var(--font-ui) !important; font-size: .85rem; }
+.anas-msg img, .secret-anas img, .ej-anas img { box-shadow: none !important; }
+.glitch-btn .g-main { font-family: var(--font-ui) !important; font-size: 1.15rem; font-weight: 800; }
+.ctl-pilot, .ctl-state, .phase, .phase-pill, .status-pill, .ctl-hint { text-transform: none !important; letter-spacing: .01em !important; font-family: var(--font-ui) !important; }
+.ctl-pilot { font-size: .95rem !important; font-weight: 600; }
+.ctl-state { font-size: 1rem !important; font-weight: 700; }
+.ctl-name { text-transform: none !important; }

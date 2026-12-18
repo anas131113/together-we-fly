@@ -590,3 +590,116 @@ body:not([data-step="countdown"]):not([data-step="playing"]):not([data-step="ban
 .debrief li.reading::before { color: var(--accent); }
 .debrief ol:has(li.reading) li:not(.reading) { color: var(--txt-3); }
 .fig-tag { transition: opacity .3s; } .cast.speaking .fig-tag { opacity: 0; }
+/* FAST=1 test mode badge */
+body.fast::after { content: 'MODE TEST RAPIDE'; position: fixed; top: .8rem; right: 1rem; z-index: 99; padding: .25rem .7rem; border-radius: .4rem;
+  font: 700 .8rem var(--font-display); letter-spacing: .14em; color: #1a0d00; background: #ffab2e; pointer-events: none; }
+
+/* =====================================================================
+   DESIGN PASS — calmer, readable from the back of the room.
+   Oxanium only for big titles/numbers, Barlow everywhere else.
+   Solid panels, thin borders, almost no glow. (Overrides rules above.)
+   ===================================================================== */
+body { font-family: var(--font-ui); font-weight: 500; }
+body *:not(.cd-num) { text-shadow: none !important; }
+body * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; letter-spacing: normal; }
+
+/* big things: techy display font */
+.brand-title, .title-main, .plan-title, .res-title, .vote-h, .cred-title, .banner h3, .rev-eject .ej-name,
+.hud-score, .t-digits, .plan-digits, .cd-num, .stat-val, .total-val, .crew-count b, .vote-count b, .rcard-count, .col-score, .rev-verdict .vd b {
+  font-family: var(--font-title) !important; font-weight: 700; letter-spacing: .01em;
+}
+.brand-title, .title-main, .res-title, .vote-h, .cred-title, .plan-title { letter-spacing: .02em; }
+
+/* panels: solid, thin border, no glow */
+.glass, .hud-panel, .rcard, .stat, .total, .debrief, .fin-side > *, .subtitle, .qr-corner, .dock, .corner-bubble, .alert, .vote-count, .rev-verdict {
+  background: var(--panel) !important; border: 1px solid var(--line) !important; box-shadow: 0 .6rem 1.6rem rgba(0, 0, 0, .35) !important; border-radius: 1rem;
+}
+.glass::before, .glass::after, .total::before, .stat::before { display: none !important; }
+
+/* labels: sentence case, readable size, quiet colour */
+.hud-label, .hud-round, .t-sub, .brand-kicker, .title-kicker, .rcard-name, .plan-sub, .res-outcome, .stat-label, .debrief-head,
+.col-name, .qr-label, .vote-note, .rev-verdict .vd small, .sub-title, .fig-tag span, .brand-sub, .role-name, .crew, .cred-sub, .ticker, .flyin small, .chip, .sub-name, .fig-tag b {
+  text-transform: none !important; letter-spacing: .01em !important; font-family: var(--font-ui) !important;
+}
+.hud-label, .t-sub, .qr-label, .stat-label, .sub-title, .fig-tag span, .rev-verdict .vd small { font-size: 1.3rem !important; font-weight: 600; color: var(--txt-2); }
+.hud-round, .brand-kicker, .title-kicker, .res-outcome, .debrief-head, .vote-note, .plan-sub { font-size: 1.45rem !important; font-weight: 600; }
+.brand-sub, .cred-sub { font-size: 1.7rem !important; font-weight: 500; color: var(--txt-2); }
+.role-name, .rcard-name, .col-name { font-size: 1.4rem !important; font-weight: 700; }
+.sub-name, .fig-tag b { font-size: 1.35rem !important; font-weight: 700; }
+.title-kicker, .brand-kicker { color: var(--accent); }
+.debrief-head .pulse, .debrief .pulse { display: none; }
+
+/* one accent: title gradients become plain white + cyan */
+.brand-title, .cred-title, .title-main, .res-title, .vote-h { background: none !important; -webkit-text-fill-color: currentColor !important; color: #fff !important; }
+.brand-title span, .cred-title span { color: var(--accent) !important; -webkit-text-fill-color: var(--accent) !important; }
+
+/* HUD */
+.hud-score { font-size: 4.4rem; }
+.t-ring circle, .vote-ring circle { filter: none !important; }
+.pbar, .pbar i, .meter i { box-shadow: none !important; }
+.qr-corner img, .qr-box { box-shadow: none !important; }
+
+/* results: one hero number, details below */
+.res-stats { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.total { order: -1; grid-column: 1 / -1; padding: 2rem 2.4rem; border-color: rgba(124, 247, 255, .35) !important; }
+.total .hud-label { font-size: 1.6rem !important; color: var(--txt) !important; font-weight: 700; }
+.total-val { font-size: 7.2rem; }
+.stat { padding: 1.2rem 1.3rem; background: transparent !important; border: 0 !important; border-top: 1px solid var(--line) !important; border-radius: 0; box-shadow: none !important; }
+.stat-ico { font-size: 1.5rem; }
+.stat-val { font-size: 3rem; }
+.stat-pts { position: static; margin-top: .2rem; font-size: 1.25rem; font-family: var(--font-ui) !important; font-weight: 700; }
+.res-outcome { padding: .45rem 1.2rem; }
+
+/* icons: one family, outline, same stroke */
+.ico { background: currentColor; }
+.ico.star  { --m: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'><path d='M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6L12 16.3 6.6 19.3l1.3-6L3.3 9.2l6.1-.6z'/></svg>"); color: #ffc24a; }
+.ico.rock  { --m: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'><path d='M8 3.5l7.5 1 5 5-1 7-5 4.5-7-1-4.5-5 1-7.5z'/><circle cx='10' cy='10' r='1.5'/><circle cx='14.5' cy='14.5' r='1'/></svg>"); color: #c9b8a8; }
+.ico.hit   { --m: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'><path d='M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8'/></svg>"); color: var(--danger); }
+.ico.clock { --m: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></svg>"); color: var(--accent); }
+.ico.alert { --m: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3.5 2.8 19.5h18.4z'/><path d='M12 10v4M12 17v.01'/></svg>"); color: var(--warn); }
+.ico.check { --m: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg>"); }
+.ico.cross { --m: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'><path d='M6 6l12 12M18 6 6 18'/></svg>"); }
+
+/* avatars: calmer frames */
+.fig-glow { opacity: .35 !important; }
+.corner-bust { box-shadow: none !important; }
+.fig-tag { box-shadow: none !important; background: var(--panel) !important; }
+
+/* crew patch (human touch) */
+.crew-badge { display: flex; align-items: center; gap: 1.1rem; margin-top: 1.6rem; }
+.crew-badge b { display: block; font-size: 1.2rem; font-weight: 600; color: var(--txt-2); }
+.crew-badge span { display: block; font-size: 1.55rem; font-weight: 700; color: #fff; }
+.patch { width: 6.4rem; height: 6.4rem; flex: none; }
+.patch.big { width: 9rem; height: 9rem; margin: 0 auto 1.2rem; display: block; }
+.patch .p-ring { fill: #0d1430; stroke: var(--accent); stroke-width: 2.5; }
+.patch .p-in { fill: #121b3d; stroke: rgba(124, 247, 255, .35); stroke-width: 1.5; }
+.patch .p-txt { fill: #dfe7ff; font: 700 9.5px var(--font-ui); letter-spacing: .08em; }
+.patch .p-ship { fill: var(--accent); }
+.patch .p-star { fill: #ffc24a; }
+.join-cta, .title-rule, .title-meta, .cd-label, .banner p, .audio-hint, .toast, .vote-count span, .rev-eject .ej-sub, .rev-eject .ej-none {
+  text-transform: none !important; letter-spacing: .01em !important; font-family: var(--font-ui) !important;
+}
+.join-cta { font-size: 1.8rem !important; font-weight: 700; color: var(--accent); }
+.title-rule { font-size: 2rem !important; font-weight: 600; }
+.banner p, .rev-eject .ej-sub, .cd-label { font-size: 1.7rem !important; font-weight: 600; }
+.audio-hint, .toast { font-size: 1.15rem !important; font-weight: 600; }
+.vote-count span { font-size: 1.5rem !important; font-weight: 600; }
+.qr-box { box-shadow: none !important; }
+.qr-frame::before, .qr-frame::after, .qr-scan { display: none !important; }
+body[data-step="lobby"] .subtitle { left: 48% !important; width: 50rem !important; }
+/* HUD role bars: short names arrive in capitals ("GAUCHE") → show "Gauche" */
+.role { background: var(--panel) !important; box-shadow: none !important; }
+.role.active { box-shadow: inset 0 0 0 1px rgba(var(--rgb), .7) !important; }
+.role-name { text-transform: lowercase !important; font-size: 1.35rem !important; }
+.role-name::first-letter { text-transform: uppercase; }
+.role-count { font-size: 1.25rem; }
+.role-foot { font-size: 1.1rem; letter-spacing: 0; }
+.role-icon { filter: none; }
+.role-bar i { box-shadow: none; }
+.role-bar .mark { box-shadow: none; }
+.alert { font-family: var(--font-ui) !important; font-size: 1.5rem; letter-spacing: 0 !important; background: #2a0910 !important; border-color: rgba(255, 59, 92, .7) !important; }
+/* final: flat bars, lighter chips, keep clear of the subtitle */
+.col-bar { background: var(--accent) !important; box-shadow: none !important; }
+.col-bar.neg { background: var(--danger) !important; }
+body[data-cast="right"] .fin-wrap { top: 41%; }
+.skill { background: transparent !important; border: 1px solid var(--line-strong) !important; box-shadow: none !important; font-size: 1.2rem; font-weight: 600; letter-spacing: 0; color: var(--txt-2); }

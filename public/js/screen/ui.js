@@ -23,7 +23,7 @@ export const ROUNDS = {
   },
   3: {
     name: 'Le Sabotage',
-    rule: '⚠️ Des saboteurs ont infiltré l\'équipage…',
+    rule: 'Des saboteurs ont infiltré l\'équipage…',
     questions: [
       'Comment vous êtes-vous sentis quand la confiance a disparu ?',
       'Sur quoi vous êtes-vous basés pour soupçonner quelqu\'un ?',
@@ -216,7 +216,7 @@ export function createUI({ sound }) {
       }
       if (names.length === 0 && n > 0) uncovered.push(ROLE_META[r].label);
     }
-    $('uncovered').textContent = uncovered.length ? `⚠️ Rôle non couvert : ${uncovered.join(', ')}` : '';
+    $('uncovered').innerHTML = uncovered.length ? `<i class="ico alert"></i> Rôle non couvert : ${uncovered.join(', ')}` : '';
     $('lobbyTicker').textContent = n === 0 ? 'Le vaisseau attend son équipage…'
       : n < 3 ? 'Encore quelques pilotes…'
       : n >= 20 ? 'Équipage complet !' : 'Équipage prêt au décollage';
@@ -460,13 +460,13 @@ export function createUI({ sound }) {
     const n = res.saboteurs.length;
     if (res.ejected && res.ejected.wasSaboteur) {
       const left = n - 1;
-      return { cls: 'ok', html: `<span class="fv-ico">✓</span><span>Saboteur démasqué : <b>${esc(res.ejected.nickname)}</b>${left ? ` · encore ${left} caché` : ''}</span>` };
+      return { cls: 'ok', html: `<span class="fv-ico"><i class="ico check"></i></span><span>Saboteur démasqué : <b>${esc(res.ejected.nickname)}</b>${left ? ` · encore ${left} caché` : ''}</span>` };
     }
     if (res.ejected) {
-      return { cls: 'ko', html: `<span class="fv-ico">✗</span><span><b>${esc(res.ejected.nickname)}</b> éjecté par erreur · ${n ? `${n} saboteur${n > 1 ? 's' : ''} non démasqué${n > 1 ? 's' : ''}` : 'il n\'y avait aucun saboteur'}</span>` };
+      return { cls: 'ko', html: `<span class="fv-ico"><i class="ico cross"></i></span><span><b>${esc(res.ejected.nickname)}</b> éjecté par erreur · ${n ? `${n} saboteur${n > 1 ? 's' : ''} non démasqué${n > 1 ? 's' : ''}` : 'il n\'y avait aucun saboteur'}</span>` };
     }
-    if (!n) return { cls: 'ok', html: '<span class="fv-ico">✓</span><span>Personne n\'a été éjecté · et il n\'y avait <b>aucun saboteur</b></span>' };
-    return { cls: 'ko', html: `<span class="fv-ico">✗</span><span>Personne n\'a été éjecté · ${n > 1 ? 'les saboteurs s\'en sortent' : 'le saboteur s\'en sort'}</span>` };
+    if (!n) return { cls: 'ok', html: '<span class="fv-ico"><i class="ico check"></i></span><span>Personne n\'a été éjecté · et il n\'y avait <b>aucun saboteur</b></span>' };
+    return { cls: 'ko', html: `<span class="fv-ico"><i class="ico cross"></i></span><span>Personne n\'a été éjecté · ${n > 1 ? 'les saboteurs s\'en sortent' : 'le saboteur s\'en sort'}</span>` };
   }
 
   // ---------------- Final ----------------

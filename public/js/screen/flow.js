@@ -4,7 +4,7 @@
 //       → title(r+1) … → results(3) → final
 import { ROUNDS } from './ui.js';
 
-const PLANNING_TIME = 60;
+let PLANNING_TIME = 60;
 const COUNTDOWN_TIME = 3.2; // 3, 2, 1, GO
 const BANNER_TIME = 3.2;
 
@@ -223,6 +223,7 @@ export function createFlow({ ui, game, rig, sound, server }) {
     get vote() { return f.vote; },
     onStep: (fn) => stepListeners.push(fn),
     startVote,
+    setPlanningTime: (s) => (PLANNING_TIME = s),
     showFinal,
     onVoteState,
     onVoteResult,

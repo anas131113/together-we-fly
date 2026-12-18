@@ -27,6 +27,8 @@ Fake players (optional): `npm run bots -- 8` in a second terminal.
 - [ ] Stars: +10, asteroid shot: +5, hit: −15 (phones buzz and flash red), 5 hits = crash.
 - [ ] After 90 s (or a crash): banner → results with count-up and 3 debrief questions.
 
+- [ ] Steering: **Gauche** turns the ship LEFT, **Droite** turns it RIGHT (flame appears on the opposite side, in the pressing group's colour).
+
 ## D. Round 2 « Le Plan »
 - [ ] **Space** → title → **Space** → 60 s planning screen ("Organisez-vous !"). Space skips it.
 - [ ] Countdown → round → results.
@@ -77,5 +79,10 @@ Fake players (optional): `npm run bots -- 8` in a second terminal.
 - [ ] Texts: edit a line in `public/avatars/avatars.json`, reload the screen → the new text is used (no code change).
 - [ ] Voice (optional): put an mp3 in `public/avatars/anas/voice/` and set `"voice"` on a line → it plays and the wave bar follows it.
 - [ ] Final chart: only one line under the bars (the zero line).
+
+## J. Design (projector)
+- [ ] Labels readable from the back of the room; no tiny spaced-out capitals.
+- [ ] Big titles/numbers in Oxanium, everything else in Barlow; solid dark panels, no heavy glow.
+- [ ] No emojis in the UI (outline SVG icons only). Crew patch « Anas · Dhia · Nesrine » in the lobby and credits.
 
 When everything is checked, say exactly: **"everything checked, go deploy"**.

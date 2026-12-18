@@ -6,7 +6,8 @@
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "bots": "node scripts/bots.js"
+    "bots": "node scripts/bots.js",
+    "start:fast": "node -e \"process.env.FAST='1';require('./server.js')\""
   },
   "engines": {
     "node": ">=18"
