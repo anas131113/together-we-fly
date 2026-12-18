@@ -24,6 +24,16 @@ const $ = (id) => document.getElementById(id);
 
 // ---------- 3D ----------
 const stage = createStage($('gl'));
+// Phone used as the big screen: lighter 3D, fullscreen + landscape on first tap.
+const IS_PHONE = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600;
+document.body.classList.toggle('phone', IS_PHONE);
+if (IS_PHONE) stage.setQuality(1);
+if (matchMedia('(pointer: coarse)').matches) {
+  document.addEventListener('pointerdown', () => {
+    const p = document.documentElement.requestFullscreen?.({ navigationUI: 'hide' });
+    Promise.resolve(p).then(() => screen.orientation?.lock?.('landscape')).catch(() => {});
+  }, { once: true });
+}
 const background = createBackground(stage.scene);
 const ship = createShip(stage.scene);
 const particles = createParticles(stage.scene);
@@ -102,11 +112,6 @@ socket.on('hello', (h) => {
   // First connection of the host screen: start from a clean lobby.
   // (A later reconnect after a network blip must NOT reset the game.)
   if (isHost) socket.emit('host:lang', getLang()); // the host screen's remembered choice wins
-  if (helloCount === 0 && isHost) {
-    // very first screen: language choice (the current one is highlighted)
-    document.querySelectorAll('#langPick button').forEach((b) => b.classList.toggle('on', b.dataset.l === getLang()));
-    $('langPick').classList.add('on');
-  }
   if (helloCount++ === 0 && isHost) flow.toLobby();
   updateDock();
 });

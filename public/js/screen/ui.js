@@ -177,9 +177,8 @@ export function createUI({ sound }) {
       $('rcc-' + r).textContent = names.length;
       const key = names.join('|');
       if (lastNames[r] !== key) {
-        const shown = names.slice(0, 5).map((nm) => `<span class="nm">${esc(nm)}</span>`).join('');
-        const more = names.length > 5 ? `<span class="nm more">+${names.length - 5}</span>` : '';
-        $('rcn-' + r).innerHTML = shown + more || `<span class="nm wait">${t('lobby.waitPilot')}</span>`;
+        $('rcn-' + r).classList.toggle('many', names.length > 6);
+        $('rcn-' + r).innerHTML = names.map((nm) => `<span class="nm">${esc(nm)}</span>`).join('') || `<span class="nm wait">${t('lobby.waitPilot')}</span>`;
         if (lastNames[r] !== undefined) {
           const c = $('rc-' + r);
           c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');

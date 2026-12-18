@@ -717,3 +717,52 @@ body[data-cast="right"] .fin-wrap { top: 41%; }
 .lang-pill { display: inline-flex; gap: .2rem; }
 .lang-pill b { padding: .1rem .45rem; border-radius: .35rem; font-weight: 700; color: var(--txt-3); }
 .lang-pill b.on { color: #021014; background: var(--accent); }
+
+/* ============ PHONE AS THE BIG SCREEN (small landscape) ============ */
+.rotate-msg { display: none; }
+@media (orientation: portrait) and (max-width: 820px) {
+  .rotate-msg { display: flex; position: fixed; inset: 0; z-index: 100; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: var(--bg-0); color: var(--accent); text-align: center; font-family: var(--font-ui); }
+  .rotate-msg svg { animation: rotHint 2.4s ease-in-out infinite; }
+  .rotate-msg b { color: #fff; font-size: 22px; font-weight: 700; }
+  .rotate-msg span { color: var(--txt-2); font-size: 17px; }
+  @keyframes rotHint { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  html { font-size: min(1.04vw, 1.85vh); }
+  /* lobby: big QR left, crew right, no decoration */
+  .brand-kicker, .crew-badge, .lobby-bottom, .qr-scan, .qr-glow { display: none !important; }
+  .lobby-left { left: 3%; width: 40%; top: 44%; }
+  .brand-title { font-size: 4.2rem; }
+  .brand-sub { font-size: 1.6rem; }
+  .qr-frame { margin-top: 1.4rem; width: 52vh; height: 52vh; padding: .9rem; animation: none; }
+  .join-cta { font-size: 1.6rem; margin-top: .6rem; }
+  .join-url { font-size: 1.9rem; }
+  .lobby-right { right: 3%; width: 50%; gap: .5rem; top: 44%; max-height: 80vh; }
+  .crew-card { padding: .8rem 1.4rem; }
+  .crew-slots { display: none; }
+  .rcard { padding: .5rem 1rem; gap: .8rem; }
+  .rcard-icon { width: 2.4rem; height: 2.4rem; }
+  .rcard-name { font-size: 13px; }
+  .rcard-names { margin-top: .25rem; min-height: 0; }
+  .rcard-names .nm { font-size: 12px !important; padding: 1px 7px !important; }
+  .rcard-names.many .nm { font-size: 11px !important; }
+  .rcard-count { font-size: 2.4rem; }
+  /* avatars: one small figure, readable subtitle */
+  .fig { --h: 44vh !important; }
+  body[data-step="lobby"] .cast .fig { display: none; }
+  .subtitle { font-size: 1.6rem !important; }
+  /* touch host controls: always visible, big targets */
+  .dock { left: 50%; transform: translateX(-50%); bottom: 1.2vh; gap: 4px; padding: 4px; }
+  body.idle .dock { opacity: 1; }
+  .dock kbd { display: none; }
+  .dock button { min-height: 44px; min-width: 44px; padding: 6px 12px; font-size: 13px; justify-content: center; white-space: nowrap; }
+  body:not([data-step="playing"]):not([data-step="countdown"]) .qr-corner { display: none; }
+  .res-wrap { width: 94vw; top: 43%; }
+  .fin-wrap { width: 112vw; top: 42%; transform: translate(-50%, -50%) scale(.8) !important; }
+  .vote-note { display: none; }
+  body:is([data-step="results"], [data-step="vote"], [data-step="final"]) :is(.subtitle, .cast .fig) { display: none !important; }
+  .vote-wrap { padding: 1rem 2rem 64px; }
+  .subtitle { bottom: 62px !important; }
+  .hud-round, .hud-label { font-size: 1.4rem; }
+}
+.rcard-names.many .nm { font-size: .85rem; padding: .1rem .45rem; }

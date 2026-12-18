@@ -455,7 +455,7 @@ const STR = {
 };
 
 const KEY = 'oneship_lang';
-let lang = (() => { try { return localStorage.getItem(KEY) === 'en' ? 'en' : 'fr'; } catch { return 'fr'; } })();
+let lang = (() => { try { return localStorage.getItem(KEY) === 'fr' ? 'fr' : 'en'; } catch { return 'en'; } })();
 const listeners = [];
 
 export const getLang = () => lang;

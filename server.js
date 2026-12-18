@@ -19,7 +19,7 @@ const HOST_KEY = process.env.HOST_KEY || 'dev';
 const PUBLIC_URL = (process.env.PUBLIC_URL || '').replace(/\/+$/, '');
 // FAST=1 → short test mode (rounds 15 s, planning 10 s, vote 10 s, faster avatar typing). Never use it live.
 const FAST = process.env.FAST === '1';
-let LANG = 'fr'; // current app language, chosen on the big screen ('fr' | 'en')
+let LANG = 'en'; // current app language, chosen on the big screen ('fr' | 'en')
 
 const MAX_PLAYERS = 20;
 const NICK_MAX = 16;
