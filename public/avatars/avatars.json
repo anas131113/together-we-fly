@@ -1,0 +1,712 @@
+{
+  "_readme": [
+    "ONE SHIP — avatar texts. Edit freely, no code change needed. Reload the big screen after saving.",
+    "who: anas | dhia | nesrine | random-weighted (the speaker is picked with 'reactionWeights').",
+    "Placeholders: {nickname} {role} {score} {round} {roundName} {question} {diff}.",
+    "voice (optional): an mp3 file name in public/avatars/<who>/voice/ (e.g. \"welcome_1.mp3\"), or a full path starting with /. Missing file = text only.",
+    "priority: 3 = crash / win / vote (always played), 2 = key moments (queued), 1 = reactions (dropped if someone is talking).",
+    "A random line is picked each time, never the same line twice in a row.",
+    "Optional \"weights\" on an event: who says that reaction most often (e.g. {\"nesrine\": 0.6, \"anas\": 0.4}). Without it, reactionWeights is used."
+  ],
+  "characters": {
+    "anas": {
+      "name": "Anas",
+      "title": "Commandant",
+      "color": "#7cf7ff",
+      "rgb": "124, 247, 255",
+      "full": "/avatars/anas/full.png",
+      "bust": "/avatars/anas/bust.png"
+    },
+    "dhia": {
+      "name": "Dhia",
+      "title": "Ingénieur de bord",
+      "color": "#ffab2e",
+      "rgb": "255, 171, 46",
+      "full": "/avatars/dhia/full.png",
+      "bust": "/avatars/dhia/bust.png"
+    },
+    "nesrine": {
+      "name": "Nesrine",
+      "title": "Officier de communication",
+      "color": "#c49bff",
+      "rgb": "196, 155, 255",
+      "full": "/avatars/nesrine/full.png",
+      "bust": "/avatars/nesrine/bust.png"
+    }
+  },
+  "reactionWeights": {
+    "anas": 0.5,
+    "dhia": 0.25,
+    "nesrine": 0.25
+  },
+  "reactionGapSeconds": 4,
+  "events": {
+    "welcome": {
+      "priority": 2,
+      "lines": [
+        {
+          "who": "anas",
+          "text": "Bienvenue à bord ! Je suis Anas, votre commandant. Scannez le QR code et rejoignez l'équipage !"
+        },
+        {
+          "who": "anas",
+          "text": "Un seul vaisseau, une seule équipe. Sortez vos téléphones et scannez le QR code !"
+        },
+        {
+          "who": "anas",
+          "text": "Le vaisseau attend son équipage. Scannez, choisissez un pseudo, et à vos postes !"
+        },
+        {
+          "who": "anas",
+          "text": "Ici le commandant Anas. Jusqu'à 20 pilotes peuvent embarquer. Qui monte à bord ?"
+        }
+      ]
+    },
+    "lobby_extra": {
+      "priority": 1,
+      "lines": [
+        {
+          "who": "dhia",
+          "text": "Moteurs chauds, boucliers prêts. Il ne manque plus que vous !"
+        },
+        {
+          "who": "nesrine",
+          "text": "Canal ouvert ! Rejoignez-nous avec le QR code."
+        },
+        {
+          "who": "dhia",
+          "text": "Astuce : maintenez votre bouton pour essayer le vaisseau dès maintenant."
+        }
+      ]
+    },
+    "join": {
+      "priority": 1,
+      "weights": {
+        "nesrine": 0.75,
+        "anas": 0.25
+      },
+      "lines": [
+        {
+          "who": "nesrine",
+          "text": "Bienvenue {nickname} !"
+        },
+        {
+          "who": "nesrine",
+          "text": "{nickname} rejoint l'équipage. Poste : {role} !"
+        },
+        {
+          "who": "nesrine",
+          "text": "Salut {nickname}, ton poste t'attend : {role}."
+        },
+        {
+          "who": "anas",
+          "text": "{nickname} est à bord. Bienvenue, pilote !"
+        },
+        {
+          "who": "anas",
+          "text": "Encore un pilote : bienvenue {nickname} !"
+        }
+      ]
+    },
+    "round1_intro": {
+      "priority": 2,
+      "lines": [
+        {
+          "who": "anas",
+          "text": "Manche 1. Interdit de parler. Voyons si vous savez travailler sans communiquer…"
+        },
+        {
+          "who": "anas",
+          "text": "Première mission : silence total. Pas un mot. Bonne chance…"
+        },
+        {
+          "who": "anas",
+          "text": "Manche 1, Le Chaos. Personne ne parle. Chacun pour soi… ou pas ?"
+        }
+      ]
+    },
+    "round2_intro": {
+      "priority": 2,
+      "lines": [
+        {
+          "who": "anas",
+          "text": "Manche 2, Le Plan. Cette fois, vous avez le droit de parler."
+        },
+        {
+          "who": "anas",
+          "text": "Nouvelle règle : vous pouvez communiquer. Montrez-moi la différence !"
+        },
+        {
+          "who": "anas",
+          "text": "Manche 2. Fini le silence. Organisez-vous comme une vraie équipe."
+        }
+      ]
+    },
+    "planning_start": {
+      "priority": 2,
+      "lines": [
+        {
+          "who": "anas",
+          "text": "60 secondes pour vous organiser. Choisissez un chef. Maintenant !"
+        },
+        {
+          "who": "anas",
+          "text": "Le chrono tourne : 60 secondes pour faire un plan. Qui prend le lead ?"
+        },
+        {
+          "who": "anas",
+          "text": "Une minute de préparation. Parlez-vous, décidez, répartissez les rôles !"
+        }
+      ]
+    },
+    "planning_tip": {
+      "priority": 1,
+      "weights": {
+        "nesrine": 0.6,
+        "anas": 0.2,
+        "dhia": 0.2
+      },
+      "lines": [
+        {
+          "who": "nesrine",
+          "text": "Un seul chef, des ordres clairs !"
+        },
+        {
+          "who": "nesrine",
+          "text": "Mettez-vous d'accord sur des mots simples : gauche, droite, feu !"
+        },
+        {
+          "who": "nesrine",
+          "text": "Les artilleurs : décidez qui donne le signal pour tirer."
+        },
+        {
+          "who": "nesrine",
+          "text": "Bouclier : écoutez quand on annonce un astéroïde !"
+        },
+        {
+          "who": "dhia",
+          "text": "Moteur : ne foncez pas sans savoir où on va."
+        },
+        {
+          "who": "anas",
+          "text": "Un bon plan, c'est un plan que tout le monde a compris."
+        }
+      ]
+    },
+    "round3_intro": {
+      "priority": 2,
+      "lines": [
+        {
+          "who": "anas",
+          "text": "Attention… des traîtres se cachent parmi vous."
+        },
+        {
+          "who": "anas",
+          "text": "Manche 3. Quelqu'un dans cette salle veut voir le vaisseau exploser…"
+        },
+        {
+          "who": "anas",
+          "text": "Dernière mission. Faites confiance… mais pas trop. Des saboteurs sont à bord."
+        }
+      ]
+    },
+    "countdown": {
+      "priority": 2,
+      "lines": [
+        {
+          "who": "anas",
+          "text": "3… 2… 1… Décollage !"
+        },
+        {
+          "who": "anas",
+          "text": "Tout le monde à son poste. 3… 2… 1… C'est parti !"
+        },
+        {
+          "who": "anas",
+          "text": "Accrochez-vous ! 3… 2… 1… Décollage !"
+        }
+      ]
+    },
+    "hit": {
+      "priority": 1,
+      "weights": {
+        "dhia": 0.45,
+        "anas": 0.45,
+        "nesrine": 0.1
+      },
+      "lines": [
+        {
+          "who": "dhia",
+          "text": "Aïe ! Le Bouclier, vous dormez ?!"
+        },
+        {
+          "who": "dhia",
+          "text": "Choc sur la coque ! Attention aux astéroïdes !"
+        },
+        {
+          "who": "dhia",
+          "text": "Ouch ! Ça, ça va laisser une marque."
+        },
+        {
+          "who": "anas",
+          "text": "On est touchés ! Bouclier, réveillez-vous !"
+        },
+        {
+          "who": "anas",
+          "text": "Encore un choc ! Parlez-vous, vite !"
+        },
+        {
+          "who": "nesrine",
+          "text": "Prévenez le Bouclier quand un astéroïde arrive !"
+        }
+      ]
+    },
+    "hull_low": {
+      "priority": 2,
+      "lines": [
+        {
+          "who": "dhia",
+          "text": "Encore un choc et on explose !"
+        },
+        {
+          "who": "dhia",
+          "text": "Coque critique ! Plus aucune erreur !"
+        },
+        {
+          "who": "anas",
+          "text": "Il ne reste qu'un point de coque. Tout le monde, concentration !"
+        }
+      ]
+    },
+    "idle_group": {
+      "priority": 1,
+      "weights": {
+        "dhia": 0.5,
+        "anas": 0.5
+      },
+      "lines": [
+        {
+          "who": "dhia",
+          "text": "{role}, vous êtes là ?!"
+        },
+        {
+          "who": "dhia",
+          "text": "Je ne reçois rien du {role}… réveillez-vous !"
+        },
+        {
+          "who": "anas",
+          "text": "{role}, on a besoin de vous !"
+        },
+        {
+          "who": "anas",
+          "text": "Le {role} ne répond plus. Quelqu'un les prévient ?"
+        }
+      ]
+    },
+    "laser_kill": {
+      "priority": 1,
+      "weights": {
+        "dhia": 0.35,
+        "anas": 0.45,
+        "nesrine": 0.2
+      },
+      "lines": [
+        {
+          "who": "dhia",
+          "text": "Joli tir, les artilleurs !"
+        },
+        {
+          "who": "dhia",
+          "text": "Astéroïde pulvérisé !"
+        },
+        {
+          "who": "anas",
+          "text": "Boum ! Bien visé !"
+        },
+        {
+          "who": "anas",
+          "text": "Ça, c'est de la coordination !"
+        },
+        {
+          "who": "nesrine",
+          "text": "Tir parfait, l'équipe Laser !"
+        }
+      ]
+    },
+    "star": {
+      "priority": 1,
+      "weights": {
+        "anas": 0.6,
+        "nesrine": 0.4
+      },
+      "lines": [
+        {
+          "who": "anas",
+          "text": "Une étoile de plus !"
+        },
+        {
+          "who": "anas",
+          "text": "Bien joué, plus 10 !"
+        },
+        {
+          "who": "nesrine",
+          "text": "Étoile récupérée !"
+        }
+      ]
+    },
+    "star_streak": {
+      "priority": 1,
+      "weights": {
+        "nesrine": 0.6,
+        "anas": 0.4
+      },
+      "lines": [
+        {
+          "who": "nesrine",
+          "text": "Continuez comme ça, c'est parfait !"
+        },
+        {
+          "who": "nesrine",
+          "text": "Trois étoiles d'affilée ! Vous êtes synchronisés !"
+        },
+        {
+          "who": "anas",
+          "text": "Quelle série ! C'est ça, une équipe !"
+        }
+      ]
+    },
+    "block": {
+      "priority": 1,
+      "weights": {
+        "anas": 0.4,
+        "dhia": 0.3,
+        "nesrine": 0.3
+      },
+      "lines": [
+        {
+          "who": "dhia",
+          "text": "Bouclier au top ! Rien ne passe !"
+        },
+        {
+          "who": "nesrine",
+          "text": "Bien bloqué, le Bouclier !"
+        },
+        {
+          "who": "anas",
+          "text": "Joli réflexe, le Bouclier !"
+        }
+      ]
+    },
+    "glitch": {
+      "priority": 1,
+      "weights": {
+        "dhia": 0.55,
+        "anas": 0.45
+      },
+      "lines": [
+        {
+          "who": "dhia",
+          "text": "Alerte ! Les commandes sont piratées !"
+        },
+        {
+          "who": "dhia",
+          "text": "Gauche et droite sont inversés ! Quelqu'un nous sabote !"
+        },
+        {
+          "who": "anas",
+          "text": "Sabotage ! Les commandes ne répondent plus normalement !"
+        }
+      ]
+    },
+    "interference": {
+      "priority": 1,
+      "weights": {
+        "nesrine": 0.6,
+        "anas": 0.3,
+        "dhia": 0.1
+      },
+      "lines": [
+        {
+          "who": "nesrine",
+          "text": "Je capte une interférence dans le {role}…"
+        },
+        {
+          "who": "nesrine",
+          "text": "Signal brouillé côté {role}. Quelqu'un ne joue pas le jeu…"
+        },
+        {
+          "who": "anas",
+          "text": "Interférence au {role}… Ouvrez l'œil."
+        },
+        {
+          "who": "dhia",
+          "text": "Le {role} perd de la puissance. C'est louche…"
+        }
+      ]
+    },
+    "win": {
+      "priority": 3,
+      "lines": [
+        {
+          "who": "anas",
+          "text": "Mission réussie ! Ça, c'est une équipe !"
+        },
+        {
+          "who": "anas",
+          "text": "Vous avez survécu ! Bravo l'équipage !"
+        },
+        {
+          "who": "anas",
+          "text": "90 secondes et le vaisseau tient toujours. Impressionnant !"
+        }
+      ]
+    },
+    "crash": {
+      "priority": 3,
+      "lines": [
+        {
+          "who": "anas",
+          "text": "Vaisseau détruit… Qu'est-ce qui n'a pas marché ?"
+        },
+        {
+          "who": "anas",
+          "text": "Boum. Le vaisseau n'a pas tenu. On en parle ?"
+        },
+        {
+          "who": "anas",
+          "text": "Crash ! Il nous a manqué quelque chose… mais quoi ?"
+        }
+      ]
+    },
+    "better_than_last": {
+      "priority": 2,
+      "lines": [
+        {
+          "who": "anas",
+          "text": "Vous voyez ce que la communication change ? +{diff} points !"
+        },
+        {
+          "who": "anas",
+          "text": "{diff} points de plus que la manche d'avant. Vous progressez !"
+        },
+        {
+          "who": "anas",
+          "text": "Meilleur score que la dernière fois. Ce n'est pas un hasard !"
+        }
+      ]
+    },
+    "worse_than_last": {
+      "priority": 2,
+      "lines": [
+        {
+          "who": "anas",
+          "text": "Moins bien que la manche d'avant… Qu'est-ce qui a changé ?"
+        },
+        {
+          "who": "anas",
+          "text": "{diff} points de moins. Le doute coûte cher, hein ?"
+        }
+      ]
+    },
+    "results": {
+      "priority": 2,
+      "lines": [
+        {
+          "who": "anas",
+          "text": "Débrief de la manche {round}. {question}"
+        },
+        {
+          "who": "anas",
+          "text": "Score : {score}. Première question : {question}"
+        },
+        {
+          "who": "anas",
+          "text": "Faisons le point. {question}"
+        }
+      ]
+    },
+    "debrief": {
+      "priority": 2,
+      "lines": [
+        {
+          "who": "anas",
+          "text": "Question suivante : {question}"
+        },
+        {
+          "who": "anas",
+          "text": "Et maintenant : {question}"
+        },
+        {
+          "who": "anas",
+          "text": "{question}"
+        }
+      ]
+    },
+    "vote_start": {
+      "priority": 3,
+      "lines": [
+        {
+          "who": "anas",
+          "text": "Qui est le traître ? Votez maintenant !"
+        },
+        {
+          "who": "anas",
+          "text": "Débattez, accusez, défendez-vous… puis votez sur vos téléphones !"
+        },
+        {
+          "who": "anas",
+          "text": "30 secondes pour démasquer le saboteur. À vous de jouer !"
+        }
+      ]
+    },
+    "vote_reveal_saboteur": {
+      "priority": 3,
+      "lines": [
+        {
+          "who": "anas",
+          "text": "Bien joué ! Le traître est démasqué."
+        },
+        {
+          "who": "anas",
+          "text": "{nickname} était bien un saboteur. Bravo, détectives !"
+        },
+        {
+          "who": "anas",
+          "text": "Démasqué ! {nickname} ne sabotera plus rien."
+        }
+      ]
+    },
+    "vote_reveal_innocent": {
+      "priority": 3,
+      "lines": [
+        {
+          "who": "anas",
+          "text": "Oups… vous venez d'éjecter un innocent."
+        },
+        {
+          "who": "anas",
+          "text": "{nickname} n'était pas un saboteur… Le vrai rigole encore."
+        },
+        {
+          "who": "anas",
+          "text": "Mauvaise pioche ! {nickname} était de votre côté."
+        }
+      ]
+    },
+    "vote_none": {
+      "priority": 3,
+      "lines": [
+        {
+          "who": "anas",
+          "text": "Personne n'est éjecté. Le doute a gagné…"
+        },
+        {
+          "who": "anas",
+          "text": "Pas de décision. Parfois, ne pas choisir, c'est déjà choisir."
+        }
+      ]
+    },
+    "no_saboteur": {
+      "priority": 3,
+      "lines": [
+        {
+          "who": "anas",
+          "text": "Surprise : il n'y avait aucun saboteur ! Le doute a suffi à vous diviser."
+        },
+        {
+          "who": "anas",
+          "text": "Aucun traître à bord… La méfiance était votre seul ennemi."
+        }
+      ]
+    },
+    "final": {
+      "priority": 2,
+      "lines": [
+        {
+          "who": "anas",
+          "text": "Voici votre bilan. {question}"
+        },
+        {
+          "who": "anas",
+          "text": "Trois manches, trois façons de travailler. {question}"
+        }
+      ]
+    },
+    "credits": {
+      "priority": 2,
+      "lines": [
+        {
+          "who": "anas",
+          "text": "Merci d'avoir joué ! Un jeu créé par Anas, Dhia et Nesrine."
+        }
+      ]
+    },
+    "credits_dhia": {
+      "priority": 2,
+      "lines": [
+        {
+          "who": "dhia",
+          "text": "Moteurs coupés. Merci l'équipage !"
+        },
+        {
+          "who": "dhia",
+          "text": "Le vaisseau est rentré au port. À la prochaine !"
+        }
+      ]
+    },
+    "credits_nesrine": {
+      "priority": 2,
+      "lines": [
+        {
+          "who": "nesrine",
+          "text": "Fin de transmission. Vous avez été géniaux !"
+        },
+        {
+          "who": "nesrine",
+          "text": "Communiquer, c'est la clé. Merci à tous !"
+        }
+      ]
+    }
+  },
+  "phone": {
+    "welcome": [
+      {
+        "text": "Bienvenue {nickname} ! Tu es {role}."
+      },
+      {
+        "text": "Salut {nickname} ! Ton poste : {role}. Maintiens ton bouton !"
+      }
+    ],
+    "win": [
+      {
+        "text": "Mission réussie ! Bravo pilote !"
+      },
+      {
+        "text": "On a survécu ! Beau travail d'équipe."
+      }
+    ],
+    "crash": [
+      {
+        "text": "Vaisseau détruit… On fera mieux !"
+      },
+      {
+        "text": "Crash ! Regarde l'écran pour le débrief."
+      }
+    ],
+    "ejected": [
+      {
+        "text": "Tu as été éjecté… Regarde l'écran pour la suite."
+      }
+    ],
+    "saboteur": [
+      {
+        "text": "Tu es un SABOTEUR. Ne te fais pas attraper."
+      }
+    ],
+    "loyal": [
+      {
+        "text": "Reste vigilant. Un traître est peut-être à côté de toi."
+      }
+    ]
+  }
+}
